@@ -1,802 +1,643 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tariq Khawaji | Electrical Engineer, PMP®</title>
+  <meta name="description" content="Tariq Khawaji, PMP®-certified Electrical Engineer with 3+ years in MV/LV distribution networks: maintenance planning, switching programs and network projects.">
   <meta property="og:title" content="Tariq Khawaji | Electrical Engineer, PMP®">
   <meta property="og:description" content="MV/LV distribution networks engineer: maintenance planning, switching programs and network projects.">
   <meta property="og:image" content="https://tariq-khawaji.vercel.app/img/tariq.jpg">
   <meta property="og:type" content="website">
-  <meta name="description" content="Tariq Khawaji, PMP®-certified Electrical Engineer with 3+ years in MV/LV distribution networks: maintenance planning, switching programs and project coordination.">
-  <meta name="theme-color" content="#030712">
-  <!-- Google Fonts: Tajawal & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <!-- FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- GSAP & ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  
+  <meta name="theme-color" content="#0F2A44">
+  <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
     :root {
-      --bg-core: #030712;
-      --bg-panel: rgba(15, 23, 42, 0.75);
-      --border-neon: rgba(56, 189, 248, 0.2);
-      --border-neon-hover: rgba(56, 189, 248, 0.6);
-      --primary: #38bdf8;
-      --accent: #0284c7;
-      --gold: #facc15;
-      --green: #4ade80;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --glow: none;
-      --transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      --sheet: #0F2A44;        /* blueprint sheet */
+      --sheet-deep: #0B2236;   /* panels, title block */
+      --grid: rgba(150, 190, 225, 0.07);
+      --grid-major: rgba(150, 190, 225, 0.12);
+      --ink: #E8EFF5;          /* main linework and text */
+      --ink-soft: #A9BDD0;     /* secondary text */
+      --ink-faint: #5F7C97;    /* dead conductor, rules */
+      --live: #F5B700;         /* energized: yellow phase */
+      --phase-r: #E5564B;
+      --phase-b: #5B9BE6;
+      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --spine-x: 44px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     body {
-      background-color: var(--bg-core);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(2, 132, 199, 0.05) 0%, transparent 40%);
+      background-color: var(--sheet);
+      background-image:
+        linear-gradient(var(--grid-major) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--live); outline-offset: 3px; border-radius: 2px; }
+    ::selection { background: var(--live); color: var(--sheet); }
 
-    /* Futuristic Floating Navbar */
-    .nav-sci {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      background: rgba(3, 7, 18, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-neon);
-      padding: 1rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 34, 54, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--grid-major);
+    }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.02em; text-decoration: none; display: flex; align-items: center; gap: 0.55rem; }
+    .brand svg { flex: none; }
+    .topnav { display: flex; gap: 1.6rem; font-size: 0.92rem; }
+    .topnav a { text-decoration: none; color: var(--ink-soft); }
+    .topnav a:hover { color: var(--ink); }
+    @media (max-width: 820px) { .topnav { display: none; } }
+
+    /* ---------- Sheet with the busbar spine ---------- */
+    .sheet { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 3rem calc(var(--spine-x) + 2.5rem + 1.5rem); }
+    .spine { position: absolute; top: 0; bottom: 3rem; left: calc(1.5rem + var(--spine-x)); width: 4px; transform: translateX(-50%); background: var(--ink-faint); border-radius: 2px; }
+    .spine-earth { position: absolute; left: 50%; bottom: -28px; transform: translateX(-50%); color: var(--ink-faint); }
+    .spine.earthed .spine-earth { color: var(--live); }
+    .spine-live { position: absolute; inset: 0; background: var(--live); transform-origin: top; transform: scaleY(var(--energy, 0)); border-radius: 2px; box-shadow: 0 0 12px rgba(245, 183, 0, 0.45); }
+
+    section { position: relative; padding: 4.5rem 0 1rem; scroll-margin-top: 4rem; }
+
+    /* Breaker on the spine at each section */
+    .tap { position: absolute; left: -2.5rem; top: 4.9rem; width: 2.5rem; height: 2px; background: var(--ink-faint); transition: background 0.4s; }
+    .tap::before { content: ""; position: absolute; left: -9px; top: -8px; width: 18px; height: 18px; background: var(--sheet); border: 2px solid var(--ink-faint); transition: border-color 0.4s, background 0.4s; }
+    section.is-live .tap { background: var(--live); }
+    section.is-live .tap::before { border-color: var(--live); background: var(--live); }
+    @media (prefers-reduced-motion: reduce) { .tap, .tap::before { transition: none; } }
+
+    h2 { font-family: var(--display); font-weight: 600; font-size: 2.4rem; line-height: 1.05; letter-spacing: 0.01em; margin-bottom: 0.4rem; }
+    .section-note { color: var(--ink-soft); max-width: 60ch; margin-bottom: 2.2rem; }
+    h3 { font-family: var(--display); font-weight: 600; font-size: 1.65rem; line-height: 1.15; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 4.5rem 0 3rem; display: grid; grid-template-columns: auto 1fr; gap: 2.4rem; align-items: center; }
+    .source { position: relative; width: 168px; height: 168px; margin-left: calc(-2.5rem - 84px); }
+    .source img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; display: block; border: 4px solid var(--live); box-shadow: 0 0 0 8px var(--sheet), 0 0 0 10px rgba(245, 183, 0, 0.35); }
+    .source-tag { position: absolute; right: -4px; bottom: 6px; font-family: var(--mono); font-size: 0.72rem; background: var(--live); color: var(--sheet); padding: 0.1rem 0.45rem; border-radius: 2px; font-weight: 500; }
+    .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 7vw, 5.4rem); line-height: 0.92; letter-spacing: 0.005em; }
+    .hero .role { font-family: var(--display); font-weight: 500; font-size: 1.5rem; color: var(--ink-soft); margin-top: 0.5rem; }
+    .hero .statement { font-size: 1.2rem; max-width: 34ch; margin-top: 1.4rem; line-height: 1.5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.98rem; padding: 0.7rem 1.2rem; text-decoration: none; border: 2px solid var(--ink); border-radius: 3px; }
+    .btn-live { background: var(--live); color: var(--sheet); border-color: var(--live); }
+    .btn-live:hover { background: #FFC933; border-color: #FFC933; }
+    .btn-line:hover { background: rgba(232, 239, 245, 0.08); }
+    .open-to { margin-top: 1.6rem; font-size: 0.95rem; color: var(--ink-soft); }
+    .open-to strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Readings ---------- */
+    .readings { display: grid; grid-template-columns: repeat(5, 1fr); border: 2px solid var(--ink-faint); background: var(--sheet-deep); }
+    .reading { padding: 1.3rem 1.1rem 1.2rem; border-right: 1px solid var(--ink-faint); }
+    .reading:last-child { border-right: 0; }
+    .reading b { display: block; font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--live); }
+    .reading span { display: block; margin-top: 0.5rem; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.4; }
+    .readings-note { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.8rem; max-width: 70ch; }
+    @media (max-width: 900px) {
+      .readings { grid-template-columns: repeat(2, 1fr); }
+      .reading { border-bottom: 1px solid var(--ink-faint); }
+      .reading:nth-child(2n) { border-right: 0; }
+      .reading:last-child { grid-column: 1 / -1; border-bottom: 0; }
     }
 
-    .brand-sci {
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: #fff;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      letter-spacing: -0.01em;
-    }
-    .brand-sci i { color: var(--gold); }
-    .brand-sci span { color: var(--primary); }
+    /* ---------- Projects ---------- */
+    .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2.2rem; padding: 2.2rem 0; border-top: 1px solid var(--grid-major); }
+    .project:first-of-type { border-top: 0; padding-top: 0; }
+    .drawing { background: var(--sheet-deep); border: 2px solid var(--ink-faint); padding: 1rem; align-self: start; }
+    .drawing svg { width: 100%; height: auto; display: block; }
+    .drawing figcaption { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); border-top: 1px solid var(--ink-faint); margin-top: 0.8rem; padding-top: 0.6rem; }
+    .project .where { color: var(--ink-soft); font-size: 0.95rem; margin: 0.2rem 0 1rem; }
+    .figure { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 1.2rem; }
+    .figure b { font-family: var(--display); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--live); white-space: nowrap; }
+    .figure span { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.35; }
+    .case dt { font-weight: 600; color: var(--ink); margin-top: 0.9rem; }
+    .case dd { color: var(--ink-soft); }
+    @media (max-width: 900px) { .project { grid-template-columns: 1fr; gap: 1.4rem; } }
 
-    .nav-items { display: flex; gap: 1.8rem; list-style: none; }
-    .nav-items a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: var(--transition);
-    }
-    .nav-items a:hover { color: var(--primary); }
+    /* SVG linework */
+    .ln { stroke: var(--ink); stroke-width: 2; fill: none; }
+    .ln-dead { stroke: var(--ink-faint); stroke-width: 2; fill: none; }
+    .ln-live { stroke: var(--live); stroke-width: 3; fill: none; }
+    .ln-dash { stroke-dasharray: 6 5; }
+    .fill-sheet { fill: var(--sheet-deep); }
+    .fill-live { fill: var(--live); }
+    .lbl { font-family: var(--mono); font-size: 11px; fill: var(--ink-soft); }
+    .lbl-ink { font-family: var(--mono); font-size: 11px; fill: var(--ink); }
+    .lbl-live { font-family: var(--mono); font-size: 11px; fill: var(--live); }
+    .earth { stroke: var(--ink); stroke-width: 2; }
 
-    /* Main Container Layout */
-    .sci-container {
-      max-width: 1300px;
-      margin: 100px auto 40px;
-      padding: 0 2rem;
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 2.5rem;
-    }
+    /* ---------- Experience timeline ---------- */
+    .job { position: relative; padding: 0 0 2.6rem; max-width: 760px; }
+    .job::before { content: ""; position: absolute; left: -2.5rem; top: 0.85rem; width: 2.5rem; height: 2px; background: var(--ink-faint); }
+    .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.3rem 1.2rem; }
+    .job .company { color: var(--ink-soft); margin-top: 0.1rem; }
+    .job .dates { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); }
+    .job .dates.now { color: var(--live); }
+    .job ul { list-style: none; margin-top: 0.9rem; }
+    .job li { position: relative; padding-left: 1.2rem; margin-bottom: 0.5rem; color: var(--ink-soft); }
+    .job li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--ink-soft); }
+    .job li strong { color: var(--ink); font-weight: 500; }
 
-    /* Sci-Fi Sidebar Panel */
-    .sci-sidebar {
-      background: var(--bg-panel);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-neon);
-      border-radius: 20px;
-      padding: 2.2rem 1.5rem;
-      height: fit-content;
-      position: sticky;
-      top: 95px;
-      box-shadow: var(--glow);
-    }
+    /* ---------- Channel ---------- */
+    .channel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.2rem; align-items: center; }
+    @media (max-width: 900px) { .channel { grid-template-columns: 1fr; } }
 
-    .profile-hud { text-align: center; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-
-    .hud-avatar {
-      width: 120px; height: 120px;
-      object-fit: cover;
-      background: #0b1220;
-      border: 3px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.08);
-      border-radius: 50%;
-      display: block;
-      margin: 0 auto 1.2rem;
-      font-size: 1.7rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--primary);
+    /* ---------- Credentials & education ---------- */
+    .papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 2px solid var(--ink-faint); background: var(--sheet-deep); }
+    .paper { padding: 1.5rem; border-right: 1px solid var(--ink-faint); border-bottom: 1px solid var(--ink-faint); }
+    .paper:nth-child(2n) { border-right: 0; }
+    .paper:nth-last-child(-n+2) { border-bottom: 0; }
+    .paper p { color: var(--ink-soft); margin-top: 0.3rem; }
+    .paper .ref { font-family: var(--mono); font-size: 0.85rem; color: var(--ink); margin-top: 0.7rem; }
+    .paper a.verify { display: inline-block; margin-top: 0.7rem; font-weight: 600; color: var(--live); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .papers { grid-template-columns: 1fr; }
+      .paper { border-right: 0; }
+      .paper:nth-last-child(2) { border-bottom: 1px solid var(--ink-faint); }
     }
 
-    .profile-hud h1 { font-size: 1.45rem; font-weight: 800; color: #fff; }
-    .profile-hud .role { font-size: 0.88rem; color: var(--primary); margin-top: 0.3rem; font-weight: 600; }
-    .profile-hud .sub-role { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .training { margin-top: 2.4rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 2.4rem; max-width: 860px; }
+    .training div { padding: 0.7rem 0; border-bottom: 1px solid var(--grid-major); }
+    .training span { display: block; color: var(--ink-soft); font-size: 0.92rem; }
+    @media (max-width: 760px) { .training { grid-template-columns: 1fr; } }
 
-    .hud-section-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 1.5rem 0 0.8rem; }
+    .skills { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2.4rem; max-width: 900px; }
+    .skills ul { list-style: none; columns: 2; column-gap: 2rem; }
+    .skills li { padding: 0.45rem 0; border-bottom: 1px solid var(--grid-major); break-inside: avoid; }
+    .skills h3 { font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--ink-soft); font-weight: 500; }
+    @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } .skills ul { columns: 1; } }
 
-    .contact-hud { display: flex; flex-direction: column; gap: 0.75rem; }
-    .contact-link {
-      display: flex; align-items: center; gap: 0.8rem;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 0.65rem 0.8rem;
-      border-radius: 10px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.82rem;
-      transition: var(--transition);
-      word-break: break-all;
-    }
-    .contact-link:hover { background: rgba(56, 189, 248, 0.08); border-color: var(--primary); color: #fff; }
-    .contact-link i { color: var(--primary); font-size: 0.95rem; }
-
-    .creds-hud { display: flex; flex-direction: column; gap: 0.6rem; }
-    .cred-badge-box {
-      background: rgba(250, 204, 21, 0.04);
-      border: 1px solid rgba(250, 204, 21, 0.15);
-      border-radius: 10px;
-      padding: 0.6rem 0.8rem;
-      display: flex; align-items: center; gap: 0.8rem;
-    }
-    .cred-badge-box i { color: var(--gold); font-size: 1.1rem; }
-    .cred-badge-box small { display: block; font-size: 0.7rem; color: var(--text-muted); }
-    .cred-badge-box strong { font-size: 0.85rem; color: #fff; }
-
-    .hud-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.8rem; }
-    .btn-sci {
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-decoration: none;
-      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
-      transition: var(--transition);
-      cursor: pointer;
-    }
-    .btn-primary-sci {
-      background: var(--primary);
-      color: #030712;
-      border: none;
-    }
-    .btn-primary-sci:hover { background: #7dd3fc; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .btn-secondary-sci {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #fff;
-    }
-    .btn-secondary-sci:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--primary); }
-
-    /* Main Content Area */
-    .sci-content { display: flex; flex-direction: column; gap: 2.5rem; }
-
-    /* Sci-Fi Glass Card (Generic Assembly Item) */
-    .glass-card {
-      background: var(--bg-panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-neon);
-      border-radius: 20px;
-      padding: 2.2rem;
-      box-shadow: var(--glow);
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .glass-card:hover { border-color: var(--border-neon-hover); }
-
-    .hero-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.7rem; color: #fff; }
-    .hero-title i { color: var(--gold); }
-    .hero-desc { color: var(--text-muted); line-height: 1.8; font-size: 1rem; }
-    
-    .open-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
-    .tech-tag {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      color: var(--primary);
-      padding: 0.35rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
+    /* ---------- Earth end + title block ---------- */
+    .terminal { position: relative; padding: 4.5rem 0 4.5rem; }
+    .contact-line { font-size: 1.15rem; max-width: 46ch; }
+    .titleblock { margin-top: 3rem; display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.6fr; border: 2px solid var(--ink-faint); background: var(--sheet-deep); font-size: 0.85rem; }
+    .titleblock div { padding: 0.7rem 0.9rem; border-right: 1px solid var(--ink-faint); }
+    .titleblock div:last-child { border-right: 0; }
+    .titleblock small { display: block; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-faint); }
+    .titleblock strong { font-weight: 500; }
+    @media (max-width: 700px) {
+      .titleblock { grid-template-columns: 1fr 1fr; }
+      .titleblock div:nth-child(2) { border-right: 0; }
+      .titleblock div:nth-child(-n+2) { border-bottom: 1px solid var(--ink-faint); }
     }
 
-    .section-sci-title {
-      font-size: 1.3rem; font-weight: 800; color: #fff;
-      margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;
-      letter-spacing: -0.01em;
-    }
-    .section-sci-title i { color: var(--primary); }
-
-    /* KPIs Grid */
-    .kpi-sci-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-    .kpi-sci-card {
-      background: var(--bg-panel);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-neon);
-      border-radius: 16px;
-      padding: 1.4rem;
-      box-shadow: var(--glow);
-      transition: var(--transition);
-    }
-    .kpi-sci-card:hover { border-color: var(--border-neon-hover); }
-    .kpi-icon-box {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--primary);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-    }
-    .kpi-sci-card.good .kpi-icon-box { background: rgba(74, 222, 128, 0.1); color: var(--green); }
-    .kpi-sci-card b { display: block; font-size: 2.2rem; font-weight: 800; color: #fff; margin-top: 0.8rem; line-height: 1; }
-    .kpi-sci-card span { display: block; font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem; line-height: 1.4; }
-    .kpi-footnote { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.8rem; font-style: italic; }
-
-    /* Experience & Cards Stack */
-    .stack-list { display: flex; flex-direction: column; gap: 1.5rem; }
-    .exp-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .exp-title-group { display: flex; align-items: center; gap: 1rem; }
-    .exp-icon {
-      width: 50px; height: 50px; border-radius: 12px;
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--primary);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem; flex-shrink: 0;
-    }
-    .exp-title { font-size: 1.15rem; font-weight: 700; color: #fff; }
-    .exp-company { font-size: 0.92rem; color: var(--primary); font-weight: 600; margin-top: 0.15rem; }
-    
-    .sci-badge {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      padding: 0.35rem 0.85rem;
-      border-radius: 20px;
-      font-size: 0.8rem; font-weight: 600;
-    }
-    .sci-badge.active { background: rgba(74, 222, 128, 0.1); border-color: rgba(74, 222, 128, 0.3); color: var(--green); }
-
-    .exp-bullets { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
-    .exp-bullets li { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; position: relative; padding-left: 1.2rem; }
-    .exp-bullets li::before { content: "▹"; color: var(--primary); position: absolute; left: 0; font-weight: bold; }
-
-    /* Two Columns Grid */
-    .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-
-    .cred-rows-sci { margin-top: 0.8rem; display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.2rem; font-size: 0.88rem; }
-    .cred-rows-sci dt { color: var(--text-muted); }
-    .cred-rows-sci dd { font-weight: 700; color: #fff; }
-    
-    .verify-btn-sci { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.2rem; font-size: 0.85rem; font-weight: 700; color: var(--primary); text-decoration: none; transition: var(--transition); }
-    .verify-btn-sci:hover { color: #fff; }
-    .case-figure { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.2rem 0 1rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--gold); background: rgba(250, 204, 21, 0.06); border-radius: 0 10px 10px 0; }
-    .case-figure strong { white-space: nowrap; font-size: 1.6rem; color: var(--gold); line-height: 1; }
-    .case-figure span { font-size: 0.85rem; color: var(--text-muted); }
-    .case-rows { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1rem; font-size: 0.88rem; line-height: 1.55; }
-    .case-rows dt { color: var(--gold); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 0.15rem; }
-    .case-rows dd { color: var(--text-main); }
-    @media (max-width: 520px) { .case-rows { grid-template-columns: 1fr; gap: 0.2rem; } .case-rows dd { margin-bottom: 0.6rem; } }
-
-    /* Training & Skills Grid */
-    .skills-sci-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
-    .skill-sci-card {
-      background: var(--bg-panel);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-neon);
-      border-radius: 14px;
-      padding: 1.2rem;
-      display: flex; align-items: center; gap: 1rem;
-      box-shadow: var(--glow);
-      transition: var(--transition);
-    }
-    .skill-sci-card:hover { border-color: var(--border-neon-hover); }
-    .skill-sci-icon {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: rgba(74, 222, 128, 0.1);
-      color: var(--green);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; flex-shrink: 0;
-    }
-    .skill-sci-name { font-weight: 700; font-size: 0.9rem; color: #fff; }
-    .skill-sci-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
-
-    .tags-cloud { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
-    .tags-cloud li {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      color: var(--primary);
-      font-size: 0.82rem; font-weight: 600;
-      padding: 0.4rem 0.8rem;
-      border-radius: 8px;
-      transition: var(--transition);
-    }
-    .tags-cloud.soft li { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08); color: var(--text-main); }
-
-    /* Electrical Simplified channel card */
-    .channel-card { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
-    .channel-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
-    .channel-name { font-size: 1.35rem; font-weight: 800; color: #fff; margin: 0.35rem 0 0.6rem; }
-    .channel-path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted); }
-    .channel-path span { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 0.25rem 0.6rem; }
-    .channel-path i { font-size: 0.65rem; color: var(--primary); }
-    .channel-actions { display: flex; flex-direction: column; gap: 0.75rem; min-width: 190px; }
-
-    .sci-footer { text-align: center; margin-top: 3.5rem; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 1.5rem; }
-
-    /* Responsive Design */
-    @media (max-width: 1100px) {
-      .sci-container { grid-template-columns: 1fr; }
-      .sci-sidebar { position: relative; top: 0; }
-      .kpi-sci-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .nav-items { display: none; }
-      .grid-2col { grid-template-columns: 1fr; }
-      .kpi-sci-grid { grid-template-columns: 1fr; }
-      .channel-card { grid-template-columns: 1fr; }
-      .channel-actions { min-width: 0; }
-      .sci-container { padding: 0 1rem; margin-top: 80px; }
+    /* ---------- Mobile spine ---------- */
+    @media (max-width: 640px) {
+      :root { --spine-x: 4px; }
+      body { font-size: 16px; }
+      .sheet { padding: 0 1rem 3rem calc(1rem + var(--spine-x) + 1.25rem); }
+      .spine { left: calc(1rem + var(--spine-x)); width: 3px; }
+      .tap, .job::before { left: -1.25rem; width: 1.25rem; }
+      .tap::before { width: 14px; height: 14px; left: -8px; top: -6px; }
+      .hero { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2.5rem; }
+      .source { margin-left: 0; width: 120px; height: 120px; }
+      .source img { width: 120px; height: 120px; }
+      h2 { font-size: 2rem; }
+      .reading b { font-size: 2.4rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Futuristic Navigation Bar -->
-  <nav class="nav-sci">
-    <a href="#" class="brand-sci"><i class="fa-solid fa-bolt"></i> Tariq <span>Khawaji</span></a>
-    <ul class="nav-items">
-      <li><a href="#summary">Summary</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#channel">Channel</a></li>
-      <li><a href="#credentials">Certifications</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#skills">Skills</a></li>
-    </ul>
-  </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#F5B700" stroke-width="2"/><path d="M6 11c1.7-3.4 3.3-3.4 5 0s3.3 3.4 5 0" fill="none" stroke="#F5B700" stroke-width="2"/></svg>
+        Tariq Khawaji
+      </a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#channel">Channel</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Main Container -->
-  <div class="sci-container">
+  <main class="sheet" id="top">
+    <div class="spine" aria-hidden="true"><div class="spine-live"></div><svg class="spine-earth" width="36" height="26" viewBox="0 0 36 26"><path d="M2 3 H34 M8 12 H28 M14 21 H22" stroke="currentColor" stroke-width="3" fill="none"/></svg></div>
 
-    <!-- Sci-Fi Sidebar Panel -->
-    <aside class="sci-sidebar">
-      <div class="profile-hud">
-        <img class="hud-avatar" src="img/tariq.jpg" alt="Tariq Khawaji" width="120" height="120">
+    <!-- Source: the engineer -->
+    <div class="hero">
+      <div class="source">
+        <img src="img/tariq.jpg" alt="Tariq Khawaji" width="168" height="168">
+      </div>
+      <div>
         <h1>Tariq Khawaji</h1>
-        <p class="role">Electrical Engineer | PMP®</p>
-        <p class="sub-role">MV/LV Distribution Networks</p>
+        <p class="role">Distribution Network Engineer, PMP®</p>
+        <p class="statement">I plan the maintenance and switching that keep customers supplied while the MV/LV network is worked on.</p>
+        <div class="actions">
+          <a class="btn btn-live" href="https://drive.google.com/file/d/1NSpiySoVOFG7P4ECps94Uzwl4LAIHicz/view" target="_blank" rel="noopener">View my CV</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/tariq-khawaji-eng" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-line" href="mailto:tarqkhwajy50@gmail.com">Email me</a>
+        </div>
+        <p class="open-to">Open to <strong>Maintenance Engineer</strong>, <strong>Project Engineer</strong> and <strong>Project Coordinator</strong> roles across Saudi Arabia.</p>
       </div>
+    </div>
 
-      <p class="hud-section-title">Communication</p>
-      <div class="contact-hud">
-        <a class="contact-link" href="mailto:tarqkhwajy50@gmail.com"><i class="fa-solid fa-envelope"></i><span>tarqkhwajy50@gmail.com</span></a>
-        <div class="contact-link"><i class="fa-solid fa-location-dot"></i><span>Saudi Arabia</span></div>
+    <!-- Readings -->
+    <section id="readings" aria-labelledby="readings-h">
+      <span class="tap" aria-hidden="true"></span>
+      <h2 id="readings-h">The network I work on</h2>
+      <p class="section-note">3+ years in MV/LV distribution: planning maintenance, preparing switching programs and coordinating network projects.</p>
+      <div class="readings">
+        <div class="reading"><b>30+</b><span>MV feeders under my maintenance planning</span></div>
+        <div class="reading"><b>20+</b><span>substations those feeders run from</span></div>
+        <div class="reading"><b>~35</b><span>switching programs prepared every month</span></div>
+        <div class="reading"><b>17%</b><span>SAIFI improvement in 2025, against a 1% target</span></div>
+        <div class="reading"><b>16%</b><span>SAIDI improvement in 2026, against a 1% target</span></div>
       </div>
+      <p class="readings-note">SAIFI and SAIDI are team results that my switching programs and maintenance planning contributed to.</p>
+    </section>
 
-      <p class="hud-section-title">Verified Credentials</p>
-      <div class="creds-hud">
-        <div class="cred-badge-box">
-          <i class="fa-solid fa-award"></i>
-          <div><small>PMP® Certification No.</small><strong>4337782</strong></div>
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-h">
+      <span class="tap" aria-hidden="true"></span>
+      <h2 id="projects-h">Selected work</h2>
+      <p class="section-note">Three pieces of work, each drawn the way I would sketch it on site.</p>
+
+      <article class="project">
+        <figure class="drawing">
+          <svg viewBox="0 0 420 250" role="img" aria-label="Single-line sketch: a feeder section is isolated and earthed for work while customers are fed from a second feeder through a closed tie point.">
+            <!-- Feeder A from substation A -->
+            <text class="lbl" x="10" y="22">Substation A</text>
+            <rect class="ln" x="10" y="32" width="34" height="34"/>
+            <path class="ln-dead" d="M44 49 H120"/>
+            <!-- open breaker (isolation) -->
+            <path class="ln" d="M120 49 L146 36"/>
+            <circle cx="120" cy="49" r="3" fill="#E8EFF5"/>
+            <text class="lbl-ink" x="104" y="80">open</text>
+            <!-- isolated work section -->
+            <path class="ln-dead" d="M150 49 H270"/>
+            <rect x="170" y="36" width="80" height="26" fill="none" stroke="#E5564B" stroke-width="2" stroke-dasharray="5 4"/>
+            <text class="lbl" x="178" y="28" style="fill:#E5564B">work area</text>
+            <!-- earth on work section -->
+            <path class="ln" d="M262 49 V82"/>
+            <path class="earth" d="M250 82 H274 M254 88 H270 M258 94 H266"/>
+            <text class="lbl-ink" x="278" y="90">earthed</text>
+            <!-- second open point -->
+            <path class="ln" d="M270 49 L296 36"/>
+            <circle cx="270" cy="49" r="3" fill="#E8EFF5"/>
+            <path class="ln-live" d="M300 49 H360"/>
+            <!-- customers block -->
+            <path class="ln-live" d="M360 49 V120"/>
+            <rect x="320" y="120" width="82" height="34" fill="none" stroke="#F5B700" stroke-width="2"/>
+            <text class="lbl-live" x="330" y="141">customers</text>
+            <!-- tie point -->
+            <path class="ln-live" d="M360 154 V190"/>
+            <path class="ln-live" d="M360 190 H330"/>
+            <rect x="314" y="182" width="16" height="16" fill="#F5B700"/>
+            <text class="lbl-live" x="270" y="216">tie point closed</text>
+            <path class="ln-live" d="M314 190 H80"/>
+            <!-- Feeder B -->
+            <rect class="ln" x="10" y="173" width="34" height="34" style="stroke:#F5B700"/>
+            <path class="ln-live" d="M44 190 H80"/>
+            <text class="lbl" x="10" y="232">Substation B</text>
+          </svg>
+          <figcaption>Customers move to the second feeder first, then the section is opened, tested and earthed.</figcaption>
+        </figure>
+        <div>
+          <h3>Switching programs for planned outages</h3>
+          <p class="where">Saudi Energy Company, ongoing</p>
+          <p class="figure"><b>~35</b><span>programs prepared every month</span></p>
+          <dl class="case">
+            <dt>The problem</dt>
+            <dd>Planned maintenance needs equipment de-energized and safe to work on, without leaving customers without power.</dd>
+            <dt>What I do</dt>
+            <dd>I prepare the isolation, voltage test, earthing and load-transfer sequence for each job, then the restoration in the right order, coordinated with the Network Control Center.</dd>
+            <dt>Result</dt>
+            <dd>Maintenance goes ahead safely, with affected customers moved to alternative supply first.</dd>
+          </dl>
         </div>
-        <div class="cred-badge-box">
-          <i class="fa-solid fa-id-card"></i>
-          <div><small>SCE Membership No.</small><strong>827761</strong></div>
+      </article>
+
+      <article class="project">
+        <figure class="drawing">
+          <svg viewBox="0 0 420 250" role="img" aria-label="Sketch: an overhead line on poles comes down a riser pole and continues as an underground cable to a ring main unit.">
+            <!-- ground -->
+            <path class="ln-dead" d="M0 150 H420"/>
+            <path d="M0 150 H420 V250 H0 Z" fill="rgba(150,190,225,0.05)"/>
+            <text class="lbl" x="10" y="170">ground level</text>
+            <!-- old overhead poles (removed) -->
+            <path class="ln-dead" d="M40 150 V50 M28 56 H52"/>
+            <path class="ln-dead" d="M140 150 V50 M128 56 H152"/>
+            <path class="ln-dead ln-dash" d="M40 56 Q90 74 140 56"/>
+            <text class="lbl" x="34" y="36">old overhead line</text>
+            <!-- riser pole -->
+            <path class="ln" d="M240 150 V50 M228 56 H252"/>
+            <path class="ln-dead ln-dash" d="M140 56 Q190 74 240 56"/>
+            <path class="ln-live" d="M246 58 V150"/>
+            <text class="lbl-ink" x="256" y="96">riser</text>
+            <!-- underground cable -->
+            <path class="ln-live" d="M246 150 V205 H350"/>
+            <text class="lbl-live" x="262" y="226">underground cable</text>
+            <!-- RMU -->
+            <rect x="350" y="112" width="52" height="38" fill="none" stroke="#E8EFF5" stroke-width="2"/>
+            <text class="lbl-ink" x="362" y="136">RMU</text>
+            <path class="ln-live" d="M376 205 V150"/>
+            <path class="ln-live" d="M350 205 H376"/>
+          </svg>
+          <figcaption>Overhead sections replaced by underground cable, ending at ground-level equipment.</figcaption>
+        </figure>
+        <div>
+          <h3>Overhead to underground network conversion</h3>
+          <p class="where">Dussur Contracting, under SEC's Unified Contract</p>
+          <p class="figure"><b>15+ km</b><span>of network across two projects in two regions</span></p>
+          <dl class="case">
+            <dt>The problem</dt>
+            <dd>Moving lines underground means digging in public roads, so no work can start without approvals from the utility and government authorities.</dd>
+            <dt>What I did</dt>
+            <dd>I owned the project permits with SEC and government authorities and built the project plan and timeline. I also prepared BOQ-based progress claims and coordinated 5+ field teams.</dd>
+            <dt>Result</dt>
+            <dd>Overhead lines replaced with underground cables: a safer, more reliable network that is far less exposed to wind, dust and weather.</dd>
+          </dl>
         </div>
-      </div>
+      </article>
 
-      <div class="hud-actions">
-        <a href="https://drive.google.com/file/d/1NSpiySoVOFG7P4ECps94Uzwl4LAIHicz/view" target="_blank" rel="noopener" class="btn-sci btn-primary-sci">
-          <i class="fa-solid fa-file-pdf"></i> View CV (PDF)
-        </a>
-        <a href="https://www.linkedin.com/in/tariq-khawaji-eng" target="_blank" rel="noopener" class="btn-sci btn-secondary-sci">
-          <i class="fa-brands fa-linkedin"></i> LinkedIn Profile
-        </a>
-        <div class="btn-row">
-          <a href="https://youtube.com/@electricalsimplifiedtariq" target="_blank" rel="noopener" class="btn-sci btn-secondary-sci">
-            <i class="fa-brands fa-youtube"></i> YouTube
-          </a>
-          <a href="https://www.tiktok.com/@electricalsimplified" target="_blank" rel="noopener" class="btn-sci btn-secondary-sci">
-            <i class="fa-brands fa-tiktok"></i> TikTok
-          </a>
+      <article class="project">
+        <figure class="drawing">
+          <svg viewBox="0 0 420 250" role="img" aria-label="Flow sketch: a request form feeds a library of approved scenarios, which produces a ready switching program for engineer review.">
+            <!-- request form -->
+            <rect class="ln" x="12" y="70" width="98" height="110"/>
+            <text class="lbl-ink" x="22" y="92">Request</text>
+            <path class="ln-dead" d="M24 108 H98 M24 126 H98 M24 144 H80 M24 162 H90"/>
+            <text class="lbl" x="22" y="204">work, equipment,</text>
+            <text class="lbl" x="22" y="218">isolation points</text>
+            <!-- link -->
+            <path class="ln-live" d="M110 125 H160"/>
+            <!-- master data -->
+            <ellipse cx="210" cy="82" rx="48" ry="12" fill="none" stroke="#E8EFF5" stroke-width="2"/>
+            <path class="ln" d="M162 82 V168 M258 82 V168"/>
+            <path class="ln" d="M162 168 A48 12 0 0 0 258 168"/>
+            <path class="ln-dead" d="M162 110 A48 12 0 0 0 258 110 M162 138 A48 12 0 0 0 258 138"/>
+            <text class="lbl-ink" x="178" y="62">Master Data</text>
+            <text class="lbl" x="170" y="204">approved</text>
+            <text class="lbl" x="170" y="218">scenarios</text>
+            <!-- link -->
+            <path class="ln-live" d="M258 125 H306"/>
+            <!-- program -->
+            <rect x="306" y="70" width="100" height="110" fill="none" stroke="#F5B700" stroke-width="2"/>
+            <text class="lbl-live" x="316" y="92">Program</text>
+            <text class="lbl" x="316" y="114">1 transfer</text>
+            <text class="lbl" x="316" y="130">2 open</text>
+            <text class="lbl" x="316" y="146">3 test</text>
+            <text class="lbl" x="316" y="162">4 earth</text>
+            <text class="lbl" x="314" y="204">ready for</text>
+            <text class="lbl" x="314" y="218">review</text>
+          </svg>
+          <figcaption>The requester fills one form; the tool picks the matching approved scenario.</figcaption>
+        </figure>
+        <div>
+          <h3>Switching program generator</h3>
+          <p class="where">Self-initiated tool built with Power Automate, in use</p>
+          <p class="figure"><b>1 form</b><span>in, a ready switching program out</span></p>
+          <dl class="case">
+            <dt>The problem</dt>
+            <dd>With around 35 programs a month, each one was written by hand from a similar old program: slow, and open to small sequencing errors.</dd>
+            <dt>What I built</dt>
+            <dd>A request form where the field requester enters the work, the equipment, the isolation points and any generator. The tool matches the inputs to the right scenario in a Master Data library built from approved programs, and outputs a ready program.</dd>
+            <dt>Rules it applies every time</dt>
+            <dd>Customers are secured by load transfer as soon as the main supply path is opened, and voltage test and earthing are always separate steps.</dd>
+            <dt>Result</dt>
+            <dd>Engineers review and approve instead of writing from scratch, with one consistent format.</dd>
+          </dl>
         </div>
-      </div>
-    </aside>
+      </article>
+    </section>
 
-    <!-- Content Stack (Assembly Target) -->
-    <main class="sci-content">
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="experience-h">
+      <span class="tap" aria-hidden="true"></span>
+      <h2 id="experience-h">Experience</h2>
+      <p class="section-note">From site technician to network engineer.</p>
 
-      <!-- Summary Section -->
-      <section id="summary" class="assembly-item">
-        <div class="glass-card">
-          <h2 class="hero-title"><i class="fa-solid fa-bolt-lightning"></i> Professional Summary</h2>
-          <p class="hero-desc">PMP®-certified Electrical Engineer with 3+ years in MV/LV distribution networks, combining network maintenance with project coordination. I plan preventive and corrective maintenance for 30+ MV feeders across 20+ substations, prepare Switching Programs for planned outages, and have coordinated overhead-to-underground network projects under SEC's Unified Contract.</p>
-          <div class="open-tags">
-            <span class="tech-tag">Open to: Maintenance Engineer</span>
-            <span class="tech-tag">Project Coordinator</span>
-            <span class="tech-tag">Project Engineer</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Key Results Section -->
-      <section class="assembly-item">
-        <h3 class="section-sci-title"><i class="fa-solid fa-chart-line"></i> Performance Metrics &amp; Key Results</h3>
-        <div class="kpi-sci-grid">
-          <div class="kpi-sci-card">
-            <div class="kpi-icon-box"><i class="fa-solid fa-network-wired"></i></div>
-            <b>30+</b>
-            <span>MV feeders under maintenance planning</span>
-          </div>
-          <div class="kpi-sci-card">
-            <div class="kpi-icon-box"><i class="fa-solid fa-industry"></i></div>
-            <b>20+</b>
-            <span>Substations covered</span>
-          </div>
-          <div class="kpi-sci-card good">
-            <div class="kpi-icon-box"><i class="fa-solid fa-arrow-trend-down"></i></div>
-            <b>17%</b>
-            <span>SAIFI improvement (2025) vs 1% target</span>
-          </div>
-          <div class="kpi-sci-card good">
-            <div class="kpi-icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
-            <b>16%</b>
-            <span>SAIDI improvement (2026) vs 1% target</span>
-          </div>
-        </div>
-        <p class="kpi-footnote">SAIFI and SAIDI are team results that my switching programs and maintenance planning contributed to.</p>
-      </section>
-
-      <!-- Experience Section -->
-      <section id="experience" class="assembly-item">
-        <h3 class="section-sci-title"><i class="fa-solid fa-briefcase"></i> Professional Experience</h3>
-        <div class="stack-list">
-
-          <div class="glass-card">
-            <div class="exp-card-header">
-              <div class="exp-title-group">
-                <div class="exp-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
-                <div>
-                  <div class="exp-title">Distribution Network Engineer</div>
-                  <div class="exp-company">Saudi Energy Company</div>
-                </div>
-              </div>
-              <span class="sci-badge active">May 2024 – Present</span>
-            </div>
-            <ul class="exp-bullets">
-              <li>Plan and prioritize preventive and corrective maintenance across 30+ MV feeders in 20+ substations, defining scope of work and execution sequence for each activity.</li>
-              <li>Develop Switching Programs for planned outages, defining isolation, restoration, and load-transfer sequences that keep customers supplied, contributing to SAIFI (17%, 2025) and SAIDI (16%, 2026) gains against 1% targets.</li>
-              <li>Coordinate outage approvals and scheduling with the Network Control Center, validating plans against feeder SLDs and network layouts for accuracy and safety compliance.</li>
-              <li>Conduct network inspections, handle emergency faults, and perform Root Cause Analysis to support corrective and preventive actions.</li>
-              <li>Maintain MV/LV distribution transformers and feeders under periodic maintenance plans.</li>
-            </ul>
-            <div class="open-tags">
-              <span class="tech-tag">MV/LV Networks</span>
-              <span class="tech-tag">Maintenance Planning</span>
-              <span class="tech-tag">Switching Programs</span>
-              <span class="tech-tag">Root Cause Analysis</span>
-              <span class="tech-tag">SAP &amp; SCADA</span>
-            </div>
-          </div>
-
-          <div class="glass-card">
-            <div class="exp-card-header">
-              <div class="exp-title-group">
-                <div class="exp-icon"><i class="fa-solid fa-diagram-project"></i></div>
-                <div>
-                  <div class="exp-title">Electrical Engineer (Project Coordination)</div>
-                  <div class="exp-company">Dussur Contracting Company</div>
-                </div>
-              </div>
-              <span class="sci-badge">Nov 2023 – Apr 2024</span>
-            </div>
-            <ul class="exp-bullets">
-              <li>Planned and monitored 2 MV/LV overhead-to-underground network projects across 2 regions under SEC's Unified Contract, using Waterfall methodology from planning through closure.</li>
-              <li>Reviewed scope of work and deliverables with SEC and the Project Manager; developed project schedules and work sequencing plans defining execution phases and timelines.</li>
-              <li>Prepared progress claims and invoices based on executed works and BOQ items.</li>
-              <li>Secured excavation permits and statutory approvals to ensure regulatory compliance before site works.</li>
-              <li>Managed resource allocation across 5+ field teams, approving work team forms and controlling project documentation.</li>
-            </ul>
-            <div class="open-tags">
-              <span class="tech-tag">Project Coordination</span>
-              <span class="tech-tag">Waterfall</span>
-              <span class="tech-tag">BOQ Management</span>
-              <span class="tech-tag">Permits &amp; Approvals</span>
-            </div>
-          </div>
-
-          <div class="glass-card">
-            <div class="exp-card-header">
-              <div class="exp-title-group">
-                <div class="exp-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-                <div>
-                  <div class="exp-title">Electrical Technician</div>
-                  <div class="exp-company">Alamjad Engineering Consultants</div>
-                </div>
-              </div>
-              <span class="sci-badge">Aug 2022 – May 2023</span>
-            </div>
-            <ul class="exp-bullets">
-              <li>Executed electrical works per approved drawings and specifications in compliance with the Saudi Building Code (SBC), at commercial and industrial sites including Al-Haram Plaza and Modon.</li>
-              <li>Assisted in installation and maintenance of electrical systems, and in fault inspection and troubleshooting under engineers' supervision.</li>
-            </ul>
-            <div class="open-tags">
-              <span class="tech-tag">Saudi Building Code (SBC)</span>
-              <span class="tech-tag">Electrical Installation</span>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects" class="assembly-item">
-        <h3 class="section-sci-title"><i class="fa-solid fa-helmet-safety"></i> Selected Work &amp; Engineering Projects</h3>
-        <div class="grid-2col">
-          <article class="glass-card case-card">
-            <div class="exp-title-group" style="margin-bottom:0.8rem">
-              <div class="exp-icon" style="background: rgba(250, 204, 21, 0.1); color: var(--gold);"><i class="fa-solid fa-toggle-off"></i></div>
-              <div>
-                <div class="exp-title">Switching Programs for Planned Outages</div>
-                <div class="exp-company">Saudi Energy Company &middot; Ongoing</div>
-              </div>
-            </div>
-            <p class="case-figure"><strong>~35</strong><span>switching programs prepared every month</span></p>
-            <dl class="case-rows">
-              <dt>Challenge</dt><dd>Planned maintenance needs equipment de-energized and safe to work on, without leaving customers without power.</dd>
-              <dt>My role</dt><dd>Prepare the isolation, voltage-test, earthing and load-transfer sequence for each job, then restore the network in the right order, coordinated with the Network Control Center.</dd>
-              <dt>Outcome</dt><dd>Maintenance can go ahead safely, with affected customers moved to alternative supply first.</dd>
-            </dl>
-          </article>
-          <article class="glass-card case-card">
-            <div class="exp-title-group" style="margin-bottom:0.8rem">
-              <div class="exp-icon" style="background: rgba(250, 204, 21, 0.1); color: var(--gold);"><i class="fa-solid fa-route"></i></div>
-              <div>
-                <div class="exp-title">Overhead-to-Underground Network Conversion</div>
-                <div class="exp-company">Dussur Contracting &middot; SEC Unified Contract</div>
-              </div>
-            </div>
-            <p class="case-figure"><strong>15+ km</strong><span>of network across two projects in two regions</span></p>
-            <dl class="case-rows">
-              <dt>Challenge</dt><dd>Moving overhead lines underground means digging in public roads, so no work can start without approvals from the utility and government authorities.</dd>
-              <dt>My role</dt><dd>Owned the project permits with SEC and government authorities, and built the project plan and timeline. Also handled BOQ-based progress claims and coordinated 5+ field teams.</dd>
-              <dt>Outcome</dt><dd>Overhead lines replaced with underground cables, giving a safer and more reliable network that is far less exposed to wind, dust and weather.</dd>
-            </dl>
-          </article>
-          <article class="glass-card case-card" style="grid-column: 1 / -1;">
-            <div class="exp-title-group" style="margin-bottom:0.8rem">
-              <div class="exp-icon" style="background: rgba(250, 204, 21, 0.1); color: var(--gold);"><i class="fa-solid fa-gears"></i></div>
-              <div>
-                <div class="exp-title">Switching Program Generator (Automation Tool)</div>
-                <div class="exp-company">Self-initiated &middot; Power Automate &middot; Live</div>
-              </div>
-            </div>
-            <p class="case-figure"><strong>Auto</strong><span>switching programs generated from a request form, ready for engineer review</span></p>
-            <dl class="case-rows">
-              <dt>Challenge</dt><dd>With around 35 programs a month, each one was written by hand from a similar old program, which is slow and leaves room for small sequencing errors.</dd>
-              <dt>What I built</dt><dd>A request form where the field requester enters the work, the equipment, the isolation points and any generator. The tool matches the inputs to the right scenario in a Master Data library built from approved programs, and outputs a ready program.</dd>
-              <dt>Built-in rules</dt><dd>Customers are secured by load transfer as soon as the main supply path is opened; voltage test and earthing are always separate steps.</dd>
-              <dt>Outcome</dt><dd>Engineers review and approve instead of writing from scratch, with a consistent format and safety rules applied every time.</dd>
-            </dl>
-          </article>
-        </div>
-      </section>
-
-      <!-- Electrical Simplified Channel -->
-      <section id="channel" class="assembly-item">
-        <h3 class="section-sci-title"><i class="fa-solid fa-circle-play"></i> Teaching &amp; Content</h3>
-        <div class="glass-card channel-card">
+      <div class="job">
+        <div class="job-head">
           <div>
-            <p class="channel-kicker">Video series</p>
-            <h4 class="channel-name">Electrical Simplified</h4>
-            <p class="hero-desc" style="font-size: 0.92rem;">Short explainer videos on how electricity travels from the power plant to your home, built course-style from the why, to the concept, to the components. Narrated in English with Arabic subtitles.</p>
-            <div class="channel-path" aria-label="Series roadmap">
-              <span>Power Plants</span><i class="fa-solid fa-chevron-right"></i>
-              <span>Transmission</span><i class="fa-solid fa-chevron-right"></i>
-              <span>Substations</span><i class="fa-solid fa-chevron-right"></i>
-              <span>Distribution</span>
-            </div>
+            <h3>Distribution Network Engineer</h3>
+            <p class="company">Saudi Energy Company, Operations &amp; Maintenance</p>
           </div>
-          <div class="channel-actions">
-            <a href="https://youtube.com/@electricalsimplifiedtariq" target="_blank" rel="noopener" class="btn-sci btn-primary-sci">
-              <i class="fa-brands fa-youtube"></i> Watch on YouTube
-            </a>
-            <a href="https://www.tiktok.com/@electricalsimplified" target="_blank" rel="noopener" class="btn-sci btn-secondary-sci">
-              <i class="fa-brands fa-tiktok"></i> Follow on TikTok
-            </a>
+          <p class="dates now">May 2024 to now</p>
+        </div>
+        <ul>
+          <li>Plan and prioritize preventive and corrective maintenance across <strong>30+ MV feeders in 20+ substations</strong>, defining the scope and execution sequence for each job.</li>
+          <li>Prepare switching programs for planned outages, with isolation, restoration and load-transfer sequences that keep customers supplied.</li>
+          <li>Coordinate outage approvals and scheduling with the Network Control Center, checking every plan against feeder SLDs and network layouts.</li>
+          <li>Carry out network inspections, respond to emergency faults and run root cause analysis to guide corrective and preventive work.</li>
+          <li>Maintain MV/LV distribution transformers and feeders under periodic maintenance plans, using SAP and SCADA.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <h3>Electrical Engineer, Project Coordination</h3>
+            <p class="company">Dussur Contracting Company</p>
+          </div>
+          <p class="dates">Nov 2023 to Apr 2024</p>
+        </div>
+        <ul>
+          <li>Planned and monitored <strong>two overhead-to-underground projects in two regions</strong> under SEC's Unified Contract, from planning to closure.</li>
+          <li>Secured excavation permits and statutory approvals with SEC and government authorities before site work.</li>
+          <li>Built project schedules and work sequencing plans, and reviewed scope and deliverables with SEC and the project manager.</li>
+          <li>Prepared progress claims and invoices from executed works and BOQ items, and allocated resources across 5+ field teams.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <h3>Electrical Technician</h3>
+            <p class="company">Alamjad Engineering Consultants</p>
+          </div>
+          <p class="dates">Aug 2022 to May 2023</p>
+        </div>
+        <ul>
+          <li>Carried out electrical works to approved drawings and the Saudi Building Code at commercial and industrial sites, including Al-Haram Plaza and Modon.</li>
+          <li>Supported installation, maintenance, fault inspection and troubleshooting under engineers' supervision.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Channel -->
+    <section id="channel" aria-labelledby="channel-h">
+      <span class="tap" aria-hidden="true"></span>
+      <div class="channel">
+        <div>
+          <h2 id="channel-h">Electrical Simplified</h2>
+          <p class="section-note" style="margin-bottom:1.6rem">My free video series on how electricity reaches your home, from the power plant to the meter. Narrated in English with Arabic subtitles.</p>
+          <div class="actions" style="margin-top:0">
+            <a class="btn btn-live" href="https://youtube.com/@electricalsimplifiedtariq" target="_blank" rel="noopener">Watch on YouTube</a>
+            <a class="btn btn-line" href="https://www.tiktok.com/@electricalsimplified" target="_blank" rel="noopener">Follow on TikTok</a>
           </div>
         </div>
-      </section>
+        <figure class="drawing">
+          <svg viewBox="0 0 420 150" role="img" aria-label="Series path: power plants, transmission, substations, distribution, home.">
+            <!-- generator -->
+            <circle cx="36" cy="62" r="22" fill="none" stroke="#F5B700" stroke-width="2"/>
+            <path d="M24 62c4-8 8-8 12 0s8 8 12 0" fill="none" stroke="#F5B700" stroke-width="2"/>
+            <path class="ln-live" d="M58 62 H96"/>
+            <!-- step up transformer -->
+            <circle cx="108" cy="62" r="12" class="ln"/><circle cx="124" cy="62" r="12" class="ln"/>
+            <path class="ln-live" d="M136 62 H200"/>
+            <!-- tower -->
+            <path class="ln" d="M168 40 L160 84 M168 40 L176 84 M161 56 H175"/>
+            <!-- substation transformer -->
+            <circle cx="212" cy="62" r="12" class="ln"/><circle cx="228" cy="62" r="12" class="ln"/>
+            <path class="ln-live" d="M240 62 H300"/>
+            <!-- distribution transformer -->
+            <circle cx="312" cy="62" r="9" class="ln"/><circle cx="324" cy="62" r="9" class="ln"/>
+            <path class="ln-live" d="M333 62 H366"/>
+            <!-- home -->
+            <path class="ln" d="M366 74 V54 L384 40 L402 54 V74 Z"/>
+            <text class="lbl-ink" x="8" y="112">Power</text><text class="lbl-ink" x="8" y="126">plants</text>
+            <text class="lbl-ink" x="138" y="112">Transmission</text>
+            <text class="lbl-ink" x="198" y="132">Substations</text>
+            <text class="lbl-ink" x="284" y="112">Distribution</text>
+            <text class="lbl-ink" x="368" y="132">Home</text>
+          </svg>
+          <figcaption>The series follows the power the same way it travels.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <!-- Certifications Section -->
-      <section id="credentials" class="assembly-item">
-        <h3 class="section-sci-title"><i class="fa-solid fa-certificate"></i> Professional Certifications</h3>
-        <div class="grid-2col">
-          <div class="glass-card">
-            <div class="exp-title-group" style="margin-bottom:0.9rem">
-              <div class="exp-icon" style="background: rgba(74, 222, 128, 0.1); color: var(--green);"><i class="fa-solid fa-list-check"></i></div>
-              <div>
-                <div class="exp-title">PMP® Certification</div>
-                <div class="exp-company">Project Management Professional</div>
-              </div>
-            </div>
-            <dl class="cred-rows-sci">
-              <dt>Issued by</dt><dd>Project Management Institute (PMI)</dd>
-              <dt>Certification No.</dt><dd>4337782</dd>
-              <dt>Valid</dt><dd>Apr 2026 – Apr 2029</dd>
-            </dl>
-            <a class="verify-btn-sci" href="https://www.pmi.org/certifications/certification-resources/registry" target="_blank" rel="noopener"><i class="fa-solid fa-circle-check"></i> Verify on PMI Registry</a>
-          </div>
-          <div class="glass-card">
-            <div class="exp-title-group" style="margin-bottom:0.9rem">
-              <div class="exp-icon" style="background: rgba(74, 222, 128, 0.1); color: var(--green);"><i class="fa-solid fa-user-tie"></i></div>
-              <div>
-                <div class="exp-title">Professional Classification</div>
-                <div class="exp-company">Saudi Council of Engineers</div>
-              </div>
-            </div>
-            <dl class="cred-rows-sci">
-              <dt>Issued by</dt><dd>Saudi Council of Engineers (SCE)</dd>
-              <dt>Membership No.</dt><dd>827761</dd>
-            </dl>
-          </div>
+    <!-- Credentials -->
+    <section id="credentials" aria-labelledby="credentials-h">
+      <span class="tap" aria-hidden="true"></span>
+      <h2 id="credentials-h">Credentials and education</h2>
+      <p class="section-note">Certified, classified and trained for the work.</p>
+      <div class="papers">
+        <div class="paper">
+          <h3>PMP® certification</h3>
+          <p>Project Management Institute, valid Apr 2026 to Apr 2029</p>
+          <p class="ref">No. 4337782</p>
+          <a class="verify" href="https://www.pmi.org/certifications/certification-resources/registry" target="_blank" rel="noopener">Verify on the PMI registry</a>
         </div>
-      </section>
-
-      <!-- Education Section -->
-      <section id="education" class="assembly-item">
-        <h3 class="section-sci-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
-        <div class="stack-list">
-          <div class="glass-card" style="padding: 1.5rem 2rem;">
-            <div class="exp-card-header" style="margin-bottom:0">
-              <div class="exp-title-group">
-                <div class="exp-icon" style="background: rgba(74, 222, 128, 0.1); color: var(--green);"><i class="fa-solid fa-microchip"></i></div>
-                <div>
-                  <div class="exp-title">Bachelor of Applied Engineering – Electrical Engineering</div>
-                  <div class="exp-company">Technical College (TVTC)</div>
-                </div>
-              </div>
-              <span class="sci-badge">2023 | GPA 3.75 / 5 (Very Good)</span>
-            </div>
-          </div>
-          <div class="glass-card" style="padding: 1.5rem 2rem;">
-            <div class="exp-card-header" style="margin-bottom:0">
-              <div class="exp-title-group">
-                <div class="exp-icon" style="background: rgba(74, 222, 128, 0.1); color: var(--green);"><i class="fa-solid fa-gears"></i></div>
-                <div>
-                  <div class="exp-title">Diploma in Electrical Technology</div>
-                  <div class="exp-company">Electrical Machines &amp; Equipment, Technical College (TVTC)</div>
-                </div>
-              </div>
-              <span class="sci-badge">2021 | GPA 4.48 / 5</span>
-            </div>
-          </div>
+        <div class="paper">
+          <h3>Professional classification</h3>
+          <p>Saudi Council of Engineers</p>
+          <p class="ref">Membership No. 827761</p>
         </div>
-      </section>
-
-      <!-- Training Courses -->
-      <section class="assembly-item">
-        <h3 class="section-sci-title"><i class="fa-solid fa-chalkboard-user"></i> Training Courses</h3>
-        <div class="skills-sci-grid">
-          <div class="skill-sci-card">
-            <div class="skill-sci-icon"><i class="fa-solid fa-list-check"></i></div>
-            <div>
-              <div class="skill-sci-name">PMP® Preparation Course (35 PDUs)</div>
-              <div class="skill-sci-meta">PM TRICKS, 2026</div>
-            </div>
-          </div>
-          <div class="skill-sci-card">
-            <div class="skill-sci-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>
-            <div>
-              <div class="skill-sci-name">Electrical Connection Systems Testing</div>
-              <div class="skill-sci-meta">Royal Commission for Jubail &amp; Yanbu, 2024</div>
-            </div>
-          </div>
-          <div class="skill-sci-card">
-            <div class="skill-sci-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <div>
-              <div class="skill-sci-name">Occupational Health &amp; Safety (NEBOSH)</div>
-              <div class="skill-sci-meta">Top Developed Institute, 2023</div>
-            </div>
-          </div>
-          <div class="skill-sci-card">
-            <div class="skill-sci-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <div>
-              <div class="skill-sci-name">Electrical Fault Analysis &amp; Protection</div>
-              <div class="skill-sci-meta">Specialized Technical Training</div>
-            </div>
-          </div>
+        <div class="paper">
+          <h3>Bachelor of Applied Engineering, Electrical</h3>
+          <p>Technical College (TVTC), 2023. GPA 3.75 / 5, Very Good</p>
         </div>
-      </section>
-
-      <!-- Skills Section -->
-      <section id="skills" class="assembly-item">
-        <h3 class="section-sci-title"><i class="fa-solid fa-toolbox"></i> Professional Skills</h3>
-        <div class="grid-2col">
-          <div class="glass-card">
-            <div class="exp-title-group" style="margin-bottom:0.9rem">
-              <div class="exp-icon"><i class="fa-solid fa-bolt"></i></div>
-              <div class="exp-title">Technical Skills</div>
-            </div>
-            <ul class="tags-cloud">
-              <li>Preventive &amp; Corrective Maintenance</li>
-              <li>Outage Planning &amp; Switching Programs</li>
-              <li>Fault Analysis &amp; Root Cause Analysis</li>
-              <li>MV/LV Distribution Networks</li>
-              <li>Project Planning &amp; Scheduling</li>
-              <li>Scope &amp; BOQ Management</li>
-              <li>Contractor Coordination</li>
-              <li>SAP, SCADA &amp; Microsoft Office</li>
-            </ul>
-          </div>
-          <div class="glass-card">
-            <div class="exp-title-group" style="margin-bottom:0.9rem">
-              <div class="exp-icon"><i class="fa-solid fa-language"></i></div>
-              <div class="exp-title">Languages</div>
-            </div>
-            <ul class="tags-cloud soft">
-              <li>Arabic (Native)</li>
-              <li>English (Professional)</li>
-            </ul>
-          </div>
+        <div class="paper">
+          <h3>Diploma in Electrical Technology</h3>
+          <p>Electrical Machines &amp; Equipment, Technical College (TVTC), 2021. GPA 4.48 / 5</p>
         </div>
-      </section>
+      </div>
 
-      <p class="sci-footer">© 2026 Tariq Khawaji</p>
-    </main>
+      <div class="training">
+        <div>PMP® preparation course, 35 PDUs<span>PM Tricks, 2026</span></div>
+        <div>Electrical connection systems testing<span>Royal Commission for Jubail &amp; Yanbu, 2024</span></div>
+        <div>Occupational health &amp; safety (NEBOSH)<span>Top Developed Institute, 2023</span></div>
+        <div>Electrical fault analysis &amp; protection<span>Specialized technical training</span></div>
+      </div>
+    </section>
 
-  </div>
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-h">
+      <span class="tap" aria-hidden="true"></span>
+      <h2 id="skills-h">Skills</h2>
+      <p class="section-note">What I use day to day.</p>
+      <div class="skills">
+        <div>
+          <h3>Technical</h3>
+          <ul>
+            <li>Preventive &amp; corrective maintenance</li>
+            <li>Outage planning &amp; switching programs</li>
+            <li>Fault analysis &amp; root cause analysis</li>
+            <li>MV/LV distribution networks</li>
+            <li>Project planning &amp; scheduling</li>
+            <li>Scope &amp; BOQ management</li>
+            <li>Contractor coordination</li>
+            <li>SAP, SCADA, Power Automate, MS Office</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <ul style="columns:1">
+            <li>Arabic, native</li>
+            <li>English, professional</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-  <!-- GSAP & ScrollTrigger Assembly Animation Script -->
+    <!-- Earth: the end of the line -->
+    <section class="terminal" id="contact" aria-labelledby="contact-h">
+      <span class="tap" aria-hidden="true"></span>
+      <h2 id="contact-h">Let's talk</h2>
+      <p class="contact-line">Based in Saudi Arabia and able to start quickly. The fastest way to reach me is by email or LinkedIn.</p>
+      <div class="actions">
+        <a class="btn btn-live" href="mailto:tarqkhwajy50@gmail.com">tarqkhwajy50@gmail.com</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/tariq-khawaji-eng" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="titleblock" aria-label="Drawing title block">
+        <div><small>Drawing</small><strong>Tariq Khawaji, portfolio</strong></div>
+        <div><small>Discipline</small><strong>Electrical, MV/LV distribution</strong></div>
+        <div><small>Location</small><strong>Saudi Arabia</strong></div>
+        <div><small>Rev</small><strong>2026</strong></div>
+      </div>
+    </section>
+  </main>
+
   <script>
-    gsap.registerPlugin(ScrollTrigger);
+    (function () {
+      var sheet = document.querySelector('.sheet');
+      var live = document.querySelector('.spine-live');
+      var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Sidebar smooth entry animation on load
-    gsap.from(".sci-sidebar", {
-      duration: 1.2,
-      x: -50,
-      opacity: 0,
-      ease: "power3.out"
-    });
-
-    // Particle / Fly-in Scroll Assembly Effect for sections
-    const assemblyItems = document.querySelectorAll(".assembly-item");
-    
-    assemblyItems.forEach((item, index) => {
-      gsap.from(item, {
-        scrollTrigger: {
-          trigger: item,
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        },
-        duration: 0.6,
-        y: 24,
-        opacity: 0,
-        ease: "power3.out",
-        delay: 0.1 * (index % 2)
-      });
-    });
+      function update() {
+        var rect = sheet.getBoundingClientRect();
+        var front = reduce ? Infinity : window.innerHeight * 0.6 - rect.top;
+        var energy = Math.max(0, Math.min(1, front / rect.height));
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) energy = 1;
+        live.style.setProperty('--energy', reduce ? 1 : energy);
+        live.parentNode.classList.toggle('earthed', reduce || energy >= 0.999);
+        sections.forEach(function (s) {
+          var tapY = s.getBoundingClientRect().top + 80;
+          s.classList.toggle('is-live', reduce || tapY < window.innerHeight * 0.6 || energy === 1);
+        });
+      }
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); ticking = false; }); }
+      }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
   </script>
-
 </body>
 </html>
