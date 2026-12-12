@@ -6,7 +6,7 @@
   <title>Tariq Khawaji | Electrical Engineer, PMP®</title>
   <meta name="description" content="Tariq Khawaji, PMP®-certified Electrical Engineer with 3+ years in MV/LV distribution networks: maintenance planning, switching programs and network projects.">
   <meta property="og:title" content="Tariq Khawaji | Electrical Engineer, PMP®">
-  <meta property="og:description" content="MV/LV distribution networks engineer: maintenance planning, switching programs and network projects.">
+  <meta property="og:description" content="MV/LV distribution networks engineer and creator of Electric Vibes, short lessons on power systems.">
   <meta property="og:image" content="https://tariq-khawaji.vercel.app/img/tariq.jpg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0F2A44">
@@ -165,9 +165,33 @@
     .job li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--ink-soft); }
     .job li strong { color: var(--ink); font-weight: 500; }
 
+
     /* ---------- Channel ---------- */
-    .channel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.2rem; align-items: center; }
-    @media (max-width: 900px) { .channel { grid-template-columns: 1fr; } }
+    .channel-stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink-faint); background: var(--sheet-deep); margin-bottom: 1.8rem; }
+    .channel-stats div { padding: 1.1rem 1.1rem 1rem; border-right: 1px solid var(--ink-faint); }
+    .channel-stats div:last-child { border-right: 0; }
+    .channel-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--live); }
+    .channel-stats span { display: block; margin-top: 0.4rem; font-size: 0.9rem; color: var(--ink-soft); }
+    .series { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.6rem; margin-bottom: 2rem; }
+    .series div { border-top: 3px solid var(--live); padding-top: 0.7rem; }
+    .series h3 { font-size: 1.3rem; }
+    .series p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.2rem; }
+    .videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; max-width: 760px; }
+    .video iframe { width: 100%; aspect-ratio: 9 / 16; border: 2px solid var(--ink-faint); background: var(--sheet-deep); display: block; }
+    .video p { font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.5rem; }
+    .field-notes { margin: 2.6rem 0 2rem; max-width: 760px; }
+    .field-notes h3 { margin-bottom: 0.3rem; }
+    .field-notes ul { list-style: none; }
+    .field-notes li { position: relative; padding: 0.55rem 0 0.55rem 1.2rem; border-bottom: 1px solid var(--grid-major); }
+    .field-notes li::before { content: ""; position: absolute; left: 0; top: 1.2em; width: 7px; height: 2px; background: var(--live); }
+    .field-notes .verify { display: inline-block; margin-top: 0.9rem; font-weight: 600; color: var(--live); text-underline-offset: 3px; }
+    #channel .drawing { max-width: 560px; }
+    @media (max-width: 900px) { .series { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1.6rem; } }
+    @media (max-width: 640px) {
+      .videos { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
+      .video { scroll-snap-align: start; }
+      .channel-stats b { font-size: 2rem; }
+    }
 
     /* ---------- Credentials & education ---------- */
     .papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 2px solid var(--ink-faint); background: var(--sheet-deep); }
@@ -233,9 +257,9 @@
         Tariq Khawaji
       </a>
       <nav class="topnav" aria-label="Sections">
+        <a href="#channel">Lessons</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
-        <a href="#channel">Channel</a>
         <a href="#credentials">Credentials</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -252,11 +276,12 @@
       </div>
       <div>
         <h1>Tariq Khawaji</h1>
-        <p class="role">Distribution Network Engineer, PMP®</p>
+        <p class="role">Distribution Network Engineer, PMP®, and creator of Electric Vibes</p>
         <p class="statement">I plan the maintenance and switching that keep customers supplied while the MV/LV network is worked on.</p>
         <div class="actions">
           <a class="btn btn-live" href="https://drive.google.com/file/d/1NSpiySoVOFG7P4ECps94Uzwl4LAIHicz/view" target="_blank" rel="noopener">View my CV</a>
           <a class="btn btn-line" href="https://www.linkedin.com/in/tariq-khawaji-eng" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-line" href="#channel">Watch my lessons</a>
           <a class="btn btn-line" href="mailto:tarqkhwajy50@gmail.com">Email me</a>
         </div>
         <p class="open-to">Open to <strong>Maintenance Engineer</strong>, <strong>Project Engineer</strong> and <strong>Project Coordinator</strong> roles across Saudi Arabia.</p>
@@ -276,6 +301,76 @@
         <div class="reading"><b>16%</b><span>SAIDI improvement in 2026, against a 1% target</span></div>
       </div>
       <p class="readings-note">SAIFI and SAIDI are team results that my switching programs and maintenance planning contributed to.</p>
+    </section>
+
+    <!-- Channel -->
+    <section id="channel" aria-labelledby="channel-h">
+      <span class="tap" aria-hidden="true"></span>
+      <h2 id="channel-h">I also teach it: Electric Vibes</h2>
+      <p class="section-note">Electric Vibes (<span lang="ar" dir="rtl">أجواء كهربائية</span>) is my free channel of short lessons on how power systems work, from the power plant to the equipment I maintain. Each lesson takes about two minutes, in Arabic or English.</p>
+
+      <div class="channel-stats">
+        <div><b>72</b><span>short lessons published</span></div>
+        <div><b>4</b><span>series, built course-style</span></div>
+        <div><b>2</b><span>languages: Arabic and English</span></div>
+      </div>
+
+      <div class="series">
+        <div><h3>Power Systems</h3><p>From power plants to transmission lines, in English.</p></div>
+        <div><h3>Transformers (TX)</h3><p>How transformers work, cooling, turns ratio, tests and maintenance.</p></div>
+        <div><h3>Motor Control Centers (MCC)</h3><p>Breakers, contactors, overloads, DOL starting and VFDs.</p></div>
+        <div><h3>Ring Main Units (RMU)</h3><p>Ring networks, the normally open point, and fault indicators.</p></div>
+      </div>
+
+      <div class="videos">
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Oc9wxPXQq0c" title="Anatomy of a Transmission Line: Every Part Explained" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p>Anatomy of a transmission line</p></div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/dzlTuoLMcKY" title="نقطة الفتح في الشبكة الحلقية | Normally Open Point (RMU 03)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p lang="ar" dir="rtl">نقطة الفتح في الشبكة الحلقية</p></div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/whFbNT-E94w" title="Types of Power Plants and How Each Works" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p>Types of power plants</p></div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-live" href="https://www.youtube.com/@electricvibessa" target="_blank" rel="noopener">Watch all on YouTube</a>
+        <a class="btn btn-line" href="https://www.tiktok.com/@electricvibes_sa" target="_blank" rel="noopener">Follow on TikTok</a>
+      </div>
+
+      <div class="field-notes">
+        <h3>Field notes on LinkedIn</h3>
+        <p class="section-note" style="margin-bottom:1rem">I also write about real work from the network, in Arabic, a few times a week.</p>
+        <ul>
+          <li>Why we replaced old heat-shrink cable terminations with elbows after high partial discharge readings</li>
+          <li>What an overhead busbar is, and why it is being replaced with an RMU</li>
+          <li>What goes into a switching program before anyone touches a cable</li>
+          <li>Five things university did not teach me that the field did</li>
+        </ul>
+        <a class="verify" href="https://www.linkedin.com/in/tariq-khawaji-eng/recent-activity/all/" target="_blank" rel="noopener">Read my posts on LinkedIn</a>
+      </div>
+      <figure class="drawing">
+          <svg viewBox="0 0 420 150" role="img" aria-label="Series path: power plants, transmission, substations, distribution, home.">
+            <!-- generator -->
+            <circle cx="36" cy="62" r="22" fill="none" stroke="#F5B700" stroke-width="2"/>
+            <path d="M24 62c4-8 8-8 12 0s8 8 12 0" fill="none" stroke="#F5B700" stroke-width="2"/>
+            <path class="ln-live" d="M58 62 H96"/>
+            <!-- step up transformer -->
+            <circle cx="108" cy="62" r="12" class="ln"/><circle cx="124" cy="62" r="12" class="ln"/>
+            <path class="ln-live" d="M136 62 H200"/>
+            <!-- tower -->
+            <path class="ln" d="M168 40 L160 84 M168 40 L176 84 M161 56 H175"/>
+            <!-- substation transformer -->
+            <circle cx="212" cy="62" r="12" class="ln"/><circle cx="228" cy="62" r="12" class="ln"/>
+            <path class="ln-live" d="M240 62 H300"/>
+            <!-- distribution transformer -->
+            <circle cx="312" cy="62" r="9" class="ln"/><circle cx="324" cy="62" r="9" class="ln"/>
+            <path class="ln-live" d="M333 62 H366"/>
+            <!-- home -->
+            <path class="ln" d="M366 74 V54 L384 40 L402 54 V74 Z"/>
+            <text class="lbl-ink" x="8" y="112">Power</text><text class="lbl-ink" x="8" y="126">plants</text>
+            <text class="lbl-ink" x="138" y="112">Transmission</text>
+            <text class="lbl-ink" x="198" y="132">Substations</text>
+            <text class="lbl-ink" x="284" y="112">Distribution</text>
+            <text class="lbl-ink" x="368" y="132">Home</text>
+          </svg>
+          <figcaption>The Power Systems series follows electricity the way it travels.</figcaption>
+        </figure>
     </section>
 
     <!-- Projects -->
@@ -484,48 +579,6 @@
           <li>Carried out electrical works to approved drawings and the Saudi Building Code at commercial and industrial sites, including Al-Haram Plaza and Modon.</li>
           <li>Supported installation, maintenance, fault inspection and troubleshooting under engineers' supervision.</li>
         </ul>
-      </div>
-    </section>
-
-    <!-- Channel -->
-    <section id="channel" aria-labelledby="channel-h">
-      <span class="tap" aria-hidden="true"></span>
-      <div class="channel">
-        <div>
-          <h2 id="channel-h">Electrical Simplified</h2>
-          <p class="section-note" style="margin-bottom:1.6rem">My free video series on how electricity reaches your home, from the power plant to the meter. Narrated in English with Arabic subtitles.</p>
-          <div class="actions" style="margin-top:0">
-            <a class="btn btn-live" href="https://youtube.com/@electricalsimplifiedtariq" target="_blank" rel="noopener">Watch on YouTube</a>
-            <a class="btn btn-line" href="https://www.tiktok.com/@electricalsimplified" target="_blank" rel="noopener">Follow on TikTok</a>
-          </div>
-        </div>
-        <figure class="drawing">
-          <svg viewBox="0 0 420 150" role="img" aria-label="Series path: power plants, transmission, substations, distribution, home.">
-            <!-- generator -->
-            <circle cx="36" cy="62" r="22" fill="none" stroke="#F5B700" stroke-width="2"/>
-            <path d="M24 62c4-8 8-8 12 0s8 8 12 0" fill="none" stroke="#F5B700" stroke-width="2"/>
-            <path class="ln-live" d="M58 62 H96"/>
-            <!-- step up transformer -->
-            <circle cx="108" cy="62" r="12" class="ln"/><circle cx="124" cy="62" r="12" class="ln"/>
-            <path class="ln-live" d="M136 62 H200"/>
-            <!-- tower -->
-            <path class="ln" d="M168 40 L160 84 M168 40 L176 84 M161 56 H175"/>
-            <!-- substation transformer -->
-            <circle cx="212" cy="62" r="12" class="ln"/><circle cx="228" cy="62" r="12" class="ln"/>
-            <path class="ln-live" d="M240 62 H300"/>
-            <!-- distribution transformer -->
-            <circle cx="312" cy="62" r="9" class="ln"/><circle cx="324" cy="62" r="9" class="ln"/>
-            <path class="ln-live" d="M333 62 H366"/>
-            <!-- home -->
-            <path class="ln" d="M366 74 V54 L384 40 L402 54 V74 Z"/>
-            <text class="lbl-ink" x="8" y="112">Power</text><text class="lbl-ink" x="8" y="126">plants</text>
-            <text class="lbl-ink" x="138" y="112">Transmission</text>
-            <text class="lbl-ink" x="198" y="132">Substations</text>
-            <text class="lbl-ink" x="284" y="112">Distribution</text>
-            <text class="lbl-ink" x="368" y="132">Home</text>
-          </svg>
-          <figcaption>The series follows the power the same way it travels.</figcaption>
-        </figure>
       </div>
     </section>
 
