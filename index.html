@@ -283,6 +283,13 @@
     
     .verify-btn-sci { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.2rem; font-size: 0.85rem; font-weight: 700; color: var(--primary); text-decoration: none; transition: var(--transition); }
     .verify-btn-sci:hover { color: #fff; }
+    .case-figure { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.2rem 0 1rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--gold); background: rgba(250, 204, 21, 0.06); border-radius: 0 10px 10px 0; }
+    .case-figure strong { white-space: nowrap; font-size: 1.6rem; color: var(--gold); line-height: 1; }
+    .case-figure span { font-size: 0.85rem; color: var(--text-muted); }
+    .case-rows { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1rem; font-size: 0.88rem; line-height: 1.55; }
+    .case-rows dt { color: var(--gold); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 0.15rem; }
+    .case-rows dd { color: var(--text-main); }
+    @media (max-width: 520px) { .case-rows { grid-template-columns: 1fr; gap: 0.2rem; } .case-rows dd { margin-bottom: 0.6rem; } }
 
     /* Training & Skills Grid */
     .skills-sci-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
@@ -540,20 +547,35 @@
       <section id="projects" class="assembly-item">
         <h3 class="section-sci-title"><i class="fa-solid fa-helmet-safety"></i> Selected Work &amp; Engineering Projects</h3>
         <div class="grid-2col">
-          <div class="glass-card">
+          <article class="glass-card case-card">
             <div class="exp-title-group" style="margin-bottom:0.8rem">
               <div class="exp-icon" style="background: rgba(250, 204, 21, 0.1); color: var(--gold);"><i class="fa-solid fa-toggle-off"></i></div>
-              <div class="exp-title">Switching Programs for Planned Outages</div>
+              <div>
+                <div class="exp-title">Switching Programs for Planned Outages</div>
+                <div class="exp-company">Saudi Energy Company &middot; Ongoing</div>
+              </div>
             </div>
-            <p class="hero-desc" style="font-size: 0.9rem;">Isolation, restoration and load-transfer sequences that let maintenance go ahead while customers stay supplied. Each program is validated against feeder SLDs and approved with the Network Control Center.</p>
-          </div>
-          <div class="glass-card">
+            <p class="case-figure"><strong>~35</strong><span>switching programs prepared every month</span></p>
+            <dl class="case-rows">
+              <dt>Challenge</dt><dd>Planned maintenance needs equipment de-energized and safe to work on, without leaving customers without power.</dd>
+              <dt>My role</dt><dd>Prepare the isolation, voltage-test, earthing and load-transfer sequence for each job, then restore the network in the right order, coordinated with the Network Control Center.</dd>
+              <dt>Outcome</dt><dd>Maintenance can go ahead safely, with affected customers moved to alternative supply first.</dd>
+            </dl>
+          </article>
+          <article class="glass-card case-card">
             <div class="exp-title-group" style="margin-bottom:0.8rem">
               <div class="exp-icon" style="background: rgba(250, 204, 21, 0.1); color: var(--gold);"><i class="fa-solid fa-route"></i></div>
-              <div class="exp-title">Overhead-to-Underground Network Conversion</div>
+              <div>
+                <div class="exp-title">Overhead-to-Underground Network Conversion</div>
+                <div class="exp-company">Dussur Contracting &middot; SEC Unified Contract</div>
+              </div>
             </div>
-            <p class="hero-desc" style="font-size: 0.9rem;">Two MV/LV projects in two regions under SEC's Unified Contract, coordinated from planning to closure: schedules, permits, BOQ-based progress claims and 5+ field teams.</p>
-          </div>
+            <p class="case-figure"><strong>15+ km</strong><span>of network across two projects in two regions</span></p>
+            <dl class="case-rows">
+              <dt>Challenge</dt><dd>Moving overhead lines underground means digging in public roads, so no work can start without approvals from the utility and government authorities.</dd>
+              <dt>My role</dt><dd>Owned the project permits with SEC and government authorities, and built the project plan and timeline. Also handled BOQ-based progress claims and coordinated 5+ field teams.</dd>
+            </dl>
+          </article>
         </div>
       </section>
 
