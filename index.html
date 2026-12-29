@@ -141,7 +141,8 @@
     .figure span { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.35; }
     .case dt { font-weight: 600; color: var(--ink); margin-top: 0.9rem; }
     .case dd { color: var(--ink-soft); }
-    @media (max-width: 900px) { .project { grid-template-columns: 1fr; gap: 1.4rem; } }
+    @media (max-width: 900px) { .project { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } }
+    .project > *, .sheet section { min-width: 0; }
 
     /* SVG linework */
     .ln { stroke: var(--ink); stroke-width: 2; fill: none; }
@@ -239,7 +240,7 @@
        Scroll-driven version: a fixed WebGL stage behind the page.
        Without JS or WebGL the page above is the whole design.
        ===================================================================== */
-    :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); --panel: rgba(8, 26, 43, 0.66); }
+    :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); --panel: rgba(8, 26, 43, 0.22); }
     #stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; background: #081a2b; }
     .sheet { z-index: 1; }
     .topbar { background: rgba(8, 26, 43, 0.72); }
@@ -278,7 +279,7 @@
     /* sections float over the scene as panels */
     .js:not(.no-stage) .sheet { padding-bottom: 80vh; }
     .js:not(.no-stage) .spine { bottom: calc(80vh + 3rem); }
-    .js:not(.no-stage) .sheet section { margin: 15vh 0; padding: 3rem 2rem 1.6rem; background: var(--panel); border: 1px solid var(--grid-major); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .js:not(.no-stage) .sheet section { margin: 15vh 0; padding: 3rem 2rem 1.6rem; background: var(--panel); border: 1px solid rgba(150, 190, 225, 0.16); backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); text-shadow: 0 1px 14px rgba(4, 14, 24, 0.95), 0 0 3px rgba(4, 14, 24, 0.75); }
     .js:not(.no-stage) .tap { top: 3.4rem; }
     .js:not(.no-stage) .job::before { left: calc(-2.5rem - 2rem); }
     .js:not(.no-stage) .sheet section.terminal { padding-bottom: 3rem; }
@@ -337,6 +338,53 @@
 
     .endcap { position: absolute; left: 0; right: 0; bottom: 14vh; text-align: center; font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); text-shadow: 0 0 18px rgba(8, 26, 43, 0.9); pointer-events: none; }
     html:not(.js) .endcap, .no-stage .endcap { display: none; }
+
+    /* glass: everything inside the sections lets the simulation show through */
+    .js:not(.no-stage) .readings, .js:not(.no-stage) .drawing, .js:not(.no-stage) .papers, .js:not(.no-stage) .rack, .js:not(.no-stage) .titleblock, .js:not(.no-stage) .reading { background: rgba(8, 26, 43, 0.34); }
+    .js:not(.no-stage) .deck-card { background: rgba(8, 26, 43, 0.3); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .fw { display: inline-block; will-change: transform, opacity; }
+
+    /* the big word that flies in when the line enters a new part */
+    #banner { position: fixed; inset: 0; z-index: 14; display: flex; align-items: center; justify-content: center; pointer-events: none; font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 13vw, 10rem); letter-spacing: 0.04em; line-height: 1; color: var(--live); text-shadow: 0 0 28px rgba(245, 183, 0, 0.55), 0 0 4px rgba(4, 14, 24, 0.9); mix-blend-mode: screen; }
+    #banner span { display: inline-block; will-change: transform, opacity, filter; }
+    .no-stage #banner { display: none; }
+
+    #hud #snd { pointer-events: auto; display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.5rem; padding: 0.15rem 0.2rem 0.15rem 0.7rem; border: 0; border-left: 1px solid var(--grid-major); background: none; color: var(--ink-soft); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+    #hud #snd:hover { color: var(--live); }
+    #hud #snd.off { color: var(--ink-faint); }
+
+    /* swipe decks */
+    .deck { position: relative; margin-top: 0.4rem; min-width: 0; }
+    .deck-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 0.3rem 0 0.4rem; overscroll-behavior-x: contain; cursor: grab; touch-action: pan-x pan-y; outline-offset: 4px; }
+    .deck-track::-webkit-scrollbar { display: none; }
+    .deck-track.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+    .deck-card { flex: 0 0 84%; scroll-snap-align: start; border: 1px solid rgba(150, 190, 225, 0.2); padding: 1.1rem 1.2rem 1.2rem; opacity: 0.42; transform: scale(0.965); transform-origin: left center; transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), border-color 0.4s; }
+    .deck-card.on { opacity: 1; transform: none; border-color: var(--live); }
+    .deck-card small { font-family: var(--mono); font-size: 0.72rem; color: var(--live); letter-spacing: 0.08em; }
+    .deck-card h4 { font-family: var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; margin: 0.25rem 0 0.5rem; color: var(--ink); }
+    .deck-card p { color: var(--ink-soft); }
+    #experience .deck-card { flex-basis: min(92%, 760px); }
+    #experience .deck-card.job { max-width: none; padding: 1.3rem 1.4rem 1.2rem; }
+    #experience .deck-card.job::before { display: none; }
+    .deck-ui { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.8rem; font-family: var(--mono); font-size: 0.74rem; color: var(--ink-soft); }
+    .deck-hint { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--live); letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.5s; }
+    .deck-hint b { font-weight: 500; }
+    .deck.used .deck-hint { opacity: 0; }
+    .arr { width: 9px; height: 9px; border-top: 2px solid var(--live); border-left: 2px solid var(--live); display: inline-block; }
+    .arr.l { transform: rotate(-45deg); animation: nudgeL 1.4s ease-in-out infinite; }
+    .arr.r { transform: rotate(135deg); animation: nudgeR 1.4s ease-in-out infinite; }
+    @keyframes nudgeL { 50% { translate: -7px 0; opacity: 0.4; } }
+    @keyframes nudgeR { 50% { translate: 7px 0; opacity: 0.4; } }
+    .deck-dots { display: inline-flex; gap: 0.4rem; }
+    .deck-dots i { width: 18px; height: 3px; background: var(--ink-faint); cursor: pointer; transition: background 0.3s, width 0.3s; }
+    .deck-dots i.on { background: var(--live); width: 30px; }
+    .deck-btns { display: inline-flex; gap: 0.4rem; }
+    .deck-btns button { width: 2rem; height: 2rem; border: 1px solid var(--ink-faint); background: rgba(8, 26, 43, 0.5); color: var(--ink); font-size: 1rem; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+    .deck-btns button:hover:not(:disabled) { border-color: var(--live); color: var(--live); }
+    .deck-btns button:disabled { opacity: 0.3; cursor: default; }
+    @media (max-width: 640px) { .deck-card { flex-basis: 88%; } .deck-btns { display: none; } #hud #snd span { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .arr { animation: none; } .deck-card { transition: none; } }
     @media (prefers-reduced-motion: reduce) {
       .js .rv, .js .rv.in, .js:not(.live) .hero .rv.in { opacity: 1; transform: none; filter: none; transition: none; }
       .js .hero h1 .ch { opacity: 1; animation: none !important; }
@@ -348,8 +396,9 @@
 <body>
   <canvas id="stage" aria-hidden="true"></canvas>
   <div id="boot" aria-hidden="true"><div>ENERGIZING<i></i></div></div>
-  <div id="hud" aria-hidden="true"><span class="dot"></span><span class="zone">Generation</span><span class="sep">/</span><span class="volt">60 Hz</span></div>
+  <div id="hud" aria-hidden="true"><span class="dot"></span><span class="zone">Generation</span><span class="sep">/</span><span class="volt">60 Hz</span><button id="snd" type="button" aria-pressed="true" aria-label="Turn sound on or off"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 5h2.5L7 2v10L3.5 9H1z" fill="currentColor"/><path d="M9.2 4.6a3.4 3.4 0 010 4.8M10.8 3a5.6 5.6 0 010 8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Sound on</span></button></div>
   <ol id="rail" aria-hidden="true"></ol>
+  <div id="banner" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="topbar-inner">

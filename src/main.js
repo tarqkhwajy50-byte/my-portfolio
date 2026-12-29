@@ -1,4 +1,7 @@
 import { createScene } from './scene.js';
+import { audio } from './audio.js';
+import { setupFly, setupBanner } from './fly.js';
+import { setupDecks } from './swipe.js';
 
 const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,10 +30,9 @@ function setupReveals() {
   // what fades in, and in what order
   const rv = (sel, delay = 0) => document.querySelectorAll(sel).forEach((el) => { el.classList.add('rv'); el.style.setProperty('--d', delay + 's'); });
   rv('.hero .source', 0.2); rv('.hero .role', 0.9); rv('.hero .statement', 1.05); rv('.hero .actions', 1.2);
-  rv('.sheet section > h2'); rv('.sheet section > .section-note', 0.1);
-  rv('.job'); rv('.project > div:last-child'); rv('.paper'); rv('.training > div'); rv('.skills > div');
-  rv('.channel-body > *'); rv('.field-notes'); rv('.contact-line'); rv('.terminal .actions', 0.1);
-  rv('.titleblock', 0.2); rv('.roles-note'); rv('.readings-note', 0.4);
+  rv('.project > div:last-child'); rv('.deck'); rv('.paper'); rv('.training > div'); rv('.skills > div');
+  rv('.channel-body > *'); rv('.field-notes'); rv('.terminal .actions', 0.1);
+  rv('.titleblock', 0.2);
   document.querySelectorAll('.rack li').forEach((li, i) => li.style.transitionDelay = ((i % 6) * 0.09) + 's');
   document.querySelectorAll('.roles-list li').forEach((li, i) => li.style.transitionDelay = (i * 0.07) + 's');
 
@@ -56,7 +58,7 @@ function setupReveals() {
       if (e.target.matches('.readings')) countUp(e.target);
     });
   }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.rv, .drawing, .readings, .rack li, .roles-list li').forEach((el) => io.observe(el));
+  document.querySelectorAll('.rv, .drawing, .readings, .rack li, .roles-list li, .deck').forEach((el) => io.observe(el));
 }
 
 function countUp(scope) {
@@ -121,32 +123,48 @@ function zForScroll() {
 
 // ---------------------------------------------------------------------- HUD
 const ZONES = [
-  { from: 24, name: 'Generation', volt: '60 Hz' },
-  { from: -55, name: 'Transmission', volt: '132 kV' },
-  { from: -240, name: 'Substation', volt: '33 / 13.8 kV' },
-  { from: -335, name: 'Distribution', volt: '13.8 kV' },
-  { from: -500, name: 'Customer', volt: '230 / 380 V' },
+  { name: 'Generation', banner: 'GENERATION' },
+  { name: 'Transmission', banner: 'TRANSMISSION' },
+  { name: 'Distribution', banner: 'DISTRIBUTION' },
 ];
-function setupHud() {
+function zoneInfo(z) {
+  if (z > -55) return { idx: 0, volt: '60 Hz' };
+  if (z > -240) return { idx: 1, volt: '132 kV' };
+  if (z > -335) return { idx: 1, volt: '132 kV \u2192 13.8 kV' };
+  if (z > -500) return { idx: 2, volt: '13.8 kV' };
+  return { idx: 2, volt: '230 / 380 V' };
+}
+function setupHud(onZone) {
   const hud = document.getElementById('hud');
   const rail = document.getElementById('rail');
   if (!hud || !rail) return () => {};
   const nameEl = hud.querySelector('.zone'), voltEl = hud.querySelector('.volt');
   rail.innerHTML = ZONES.map((z, i) => `<li data-i="${i}"><i></i><span>${z.name}</span></li>`).join('');
   const dots = [...rail.children];
-  const fill = rail.style;
-  let cur = -1;
+  let cur = -1, curVolt = '';
   return (z) => {
-    let idx = 0;
-    ZONES.forEach((zn, i) => { if (z <= zn.from) idx = i; });
+    const { idx, volt } = zoneInfo(z);
     if (idx !== cur) {
+      const first = cur === -1;
       cur = idx;
-      nameEl.textContent = ZONES[idx].name; voltEl.textContent = ZONES[idx].volt;
+      nameEl.textContent = ZONES[idx].name;
       dots.forEach((d, i) => { d.classList.toggle('on', i <= idx); d.classList.toggle('now', i === idx); });
       hud.classList.remove('tick'); void hud.offsetWidth; hud.classList.add('tick');
+      if (!first) onZone(ZONES[idx]);
     }
-    fill.setProperty('--p', clamp((24 - z) / 670, 0, 1));
+    if (volt !== curVolt) { curVolt = volt; voltEl.textContent = volt; }
+    rail.style.setProperty('--p', clamp((24 - z) / 670, 0, 1));
   };
+}
+
+// sound switch in the readout
+function setupSound() {
+  const btn = document.getElementById('snd');
+  if (!btn) return;
+  const label = btn.querySelector('span');
+  const paint = (on) => { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); label.textContent = on ? 'Sound on' : 'Sound off'; btn.classList.toggle('off', !on); };
+  paint(audio.enabled);
+  btn.addEventListener('click', () => { audio.set(!audio.enabled); paint(audio.enabled); if (audio.enabled) audio.tick(); });
 }
 
 // ---------------------------------------------------------- busbar spine
@@ -175,8 +193,12 @@ function setupSpine() {
 // --------------------------------------------------------------------- boot
 function boot() {
   root.classList.add('js');
+  setupDecks(audio);
   setupReveals();
   setupSpine();
+  const fly = setupFly('.sheet section > h2, .sheet section > .section-note, .contact-line, .roles-note, .readings-note, .project h3', reduced);
+  setupSound();
+  document.querySelectorAll('.roles-list li').forEach((li) => li.addEventListener('pointerenter', () => audio.tick()));
 
   const canvas = document.getElementById('stage');
   const bootEl = document.getElementById('boot');
@@ -190,12 +212,15 @@ function boot() {
     root.classList.add('no-stage');
     root.classList.add('live');
     if (bootEl) bootEl.remove();
+    const loop2 = () => { fly.update(); requestAnimationFrame(loop2); };
+    requestAnimationFrame(loop2);
     return;
   }
 
   if (location.hash === '#debug') window.__stage = stage;
   measure();
-  const hudUpdate = setupHud();
+  const banner = setupBanner(reduced);
+  const hudUpdate = setupHud((zone) => { banner(zone.banner); audio.zap(); });
   const size = () => { stage.resize(window.innerWidth, window.innerHeight); measure(); };
   size();
   window.addEventListener('resize', size);
@@ -226,6 +251,8 @@ function boot() {
     stage.setPointer(reduced ? 0 : px, reduced ? 0 : py);
     stage.setRush(clamp(Math.abs(dz) / 70, 0, 1));
     hudUpdate(z);
+    fly.update();
+    audio.hum(clamp(Math.abs(dz) / 70, 0, 1));
 
     if (!reduced) {
       bootT += dt;
