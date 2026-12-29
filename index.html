@@ -344,6 +344,7 @@
     .js:not(.no-stage) .deck-card { background: rgba(8, 26, 43, 0.3); }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .fw { display: inline-block; will-change: transform, opacity; }
+    html, body { overflow-x: clip; }
 
     /* the big word that flies in when the line enters a new part */
     #banner { position: fixed; inset: 0; z-index: 14; display: flex; align-items: center; justify-content: center; pointer-events: none; font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 13vw, 10rem); letter-spacing: 0.04em; line-height: 1; color: var(--live); text-shadow: 0 0 28px rgba(245, 183, 0, 0.55), 0 0 4px rgba(4, 14, 24, 0.9); mix-blend-mode: screen; }
