@@ -196,7 +196,7 @@ function setupGate(bootEl, onEnter) {
   const hello = bootEl.querySelector('#hello');
   const slide = bootEl.querySelector('#slide');
   const knob = slide.querySelector('.knob');
-  root.classList.add('gate');
+  root.classList.add('gate', 'ready');
 
   // greeting: letters fly in
   const text = hello.textContent;
@@ -253,12 +253,14 @@ function setupGate(bootEl, onEnter) {
 // --------------------------------------------------------------------- boot
 function boot() {
   root.classList.add('js');
-  setupDecks(audio);
-  setupReveals();
-  setupSpine();
-  const fly = setupFly('.sheet section > h2, .sheet section > .section-note, .contact-line, .roles-note, .readings-note, .project h3', reduced);
-  setupSound();
-  document.querySelectorAll('.roles-list li').forEach((li) => li.addEventListener('pointerenter', () => audio.tick()));
+  // each piece is optional: if one fails on an old browser, the rest still runs
+  const safe = (fn, fallback) => { try { return fn(); } catch (e) { console.warn(e); return fallback; } };
+  safe(() => setupDecks(audio));
+  safe(() => setupReveals());
+  safe(() => setupSpine());
+  const fly = safe(() => setupFly('.sheet section > h2, .sheet section > .section-note, .contact-line, .roles-note, .readings-note, .project h3', reduced), { update() {} });
+  safe(() => setupSound());
+  safe(() => document.querySelectorAll('.roles-list li').forEach((li) => li.addEventListener('pointerenter', () => audio.tick())));
 
   const canvas = document.getElementById('stage');
   const bootEl = document.getElementById('boot');
@@ -273,7 +275,7 @@ function boot() {
     if (bootEl && !reduced) {
       root.classList.remove('no-stage'); root.classList.add('no-stage-gate');
       setupGate(bootEl, () => { root.classList.add('no-stage'); root.classList.remove('no-stage-gate'); root.classList.add('live'); setTimeout(() => bootEl.remove(), 1600); });
-    } else { root.classList.add('live'); if (bootEl) bootEl.remove(); }
+    } else { root.classList.add('live', 'ready'); if (bootEl) bootEl.remove(); }
     const loop2 = () => { fly.update(); requestAnimationFrame(loop2); };
     requestAnimationFrame(loop2);
     return;
@@ -294,9 +296,9 @@ function boot() {
 
   // the intro: the line starts dead, then is energized
   let energy = reduced ? 1 : 0, bootT = 0, entered = false;
-  if (reduced) { root.classList.add('live'); bootEl && bootEl.remove(); }
+  if (reduced) { root.classList.add('live', 'ready'); bootEl && bootEl.remove(); }
   else if (bootEl) setupGate(bootEl, () => { entered = true; });
-  else entered = true;
+  else { entered = true; root.classList.add('ready'); }
 
   let z = zForScroll(), last = performance.now();
   stage.setZ(z);
