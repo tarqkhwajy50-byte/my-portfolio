@@ -1,6 +1,6 @@
 import { createScene } from './scene.js';
 import { audio } from './audio.js';
-import { setupFly, setupBanner } from './fly.js';
+import { setupFly } from './fly.js';
 import { setupDecks } from './swipe.js';
 
 const root = document.documentElement;
@@ -190,6 +190,66 @@ function setupSpine() {
   update();
 }
 
+// ---------------------------------------------------------------- welcome gate
+// The first screen: a greeting, and nothing opens until the visitor swipes right (or presses Enter).
+function setupGate(bootEl, onEnter) {
+  const hello = bootEl.querySelector('#hello');
+  const slide = bootEl.querySelector('#slide');
+  const knob = slide.querySelector('.knob');
+  root.classList.add('gate');
+
+  // greeting: letters fly in
+  const text = hello.textContent;
+  hello.textContent = '';
+  hello.setAttribute('aria-label', text);
+  let i = 0;
+  [...text].forEach((ch) => {
+    if (ch === '\n') { hello.appendChild(document.createElement('br')); return; }
+    const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true');
+    hello.appendChild(s);
+    if (ch !== ' ') {
+      s.animate([
+        { transform: `translate(${(Math.random() - 0.5) * 520}px, ${(Math.random() - 0.5) * 360}px) rotate(${(Math.random() - 0.5) * 140}deg) scale(${0.5 + Math.random() * 1.6})`, opacity: 0, filter: 'blur(10px)' },
+        { transform: 'none', opacity: 1, filter: 'blur(0)' },
+      ], { duration: 800, delay: 250 + i * 28, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      i++;
+    }
+  });
+  slide.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 250 + i * 28 + 250, easing: 'ease-out', fill: 'backwards' });
+
+  let done = false;
+  const enter = () => {
+    if (done) return; done = true;
+    audio.unlock(); audio.breaker();
+    knob.style.transform = `translateX(${slide.clientWidth - knob.clientWidth - 6}px)`;
+    root.classList.remove('gate');
+    bootEl.classList.add('go');
+    onEnter();
+  };
+
+  // drag the knob, or swipe anywhere on the screen
+  let sx = 0, dx = 0, down = false;
+  const max = () => Math.max(1, slide.clientWidth - knob.clientWidth - 6);
+  bootEl.addEventListener('pointerdown', (e) => { if (done) return; down = true; sx = e.clientX; dx = 0; slide.classList.add('drag'); audio.unlock(); });
+  window.addEventListener('pointermove', (e) => {
+    if (!down || done) return;
+    dx = Math.max(0, e.clientX - sx);
+    const k = Math.min(dx, max());
+    knob.style.transform = `translateX(${k}px)`;
+    slide.style.setProperty('--p', (k / max()).toFixed(3));
+  });
+  const up = () => {
+    if (!down || done) return; down = false; slide.classList.remove('drag');
+    if (dx > Math.min(max() * 0.7, 120)) enter();
+    else { knob.style.transform = ''; slide.style.setProperty('--p', 0); }
+  };
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  window.addEventListener('keydown', (e) => { if (!done && (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === ' ')) { e.preventDefault(); enter(); } });
+  slide.addEventListener('click', () => { if (dx < 6 && !done) slide.animate([{ transform: 'none' }, { transform: 'translateX(10px)' }, { transform: 'none' }], { duration: 360 }); });
+  slide.tabIndex = 0;
+  slide.addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
+}
+
 // --------------------------------------------------------------------- boot
 function boot() {
   root.classList.add('js');
@@ -210,8 +270,10 @@ function boot() {
   } catch (err) {
     console.warn('3D scene unavailable, showing the static page.', err);
     root.classList.add('no-stage');
-    root.classList.add('live');
-    if (bootEl) bootEl.remove();
+    if (bootEl && !reduced) {
+      root.classList.remove('no-stage'); root.classList.add('no-stage-gate');
+      setupGate(bootEl, () => { root.classList.add('no-stage'); root.classList.remove('no-stage-gate'); root.classList.add('live'); setTimeout(() => bootEl.remove(), 1600); });
+    } else { root.classList.add('live'); if (bootEl) bootEl.remove(); }
     const loop2 = () => { fly.update(); requestAnimationFrame(loop2); };
     requestAnimationFrame(loop2);
     return;
@@ -219,8 +281,7 @@ function boot() {
 
   if (location.hash === '#debug') window.__stage = stage;
   measure();
-  const banner = setupBanner(reduced);
-  const hudUpdate = setupHud((zone) => { banner(zone.banner); audio.zap(); });
+  const hudUpdate = setupHud(() => audio.zap());
   const size = () => { stage.resize(window.innerWidth, window.innerHeight); measure(); };
   size();
   window.addEventListener('resize', size);
@@ -232,8 +293,10 @@ function boot() {
   window.addEventListener('pointermove', (e) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; }, { passive: true });
 
   // the intro: the line starts dead, then is energized
-  let energy = reduced ? 1 : 0, bootT = 0, started = false;
+  let energy = reduced ? 1 : 0, bootT = 0, entered = false;
   if (reduced) { root.classList.add('live'); bootEl && bootEl.remove(); }
+  else if (bootEl) setupGate(bootEl, () => { entered = true; });
+  else entered = true;
 
   let z = zForScroll(), last = performance.now();
   stage.setZ(z);
@@ -255,10 +318,9 @@ function boot() {
     audio.hum(clamp(Math.abs(dz) / 70, 0, 1));
 
     if (!reduced) {
-      bootT += dt;
-      if (bootT > 0.5) {
-        if (!started) { started = true; bootEl && bootEl.classList.add('go'); }
-        const k2 = clamp((bootT - 0.5) / 2.4, 0, 1);
+      if (entered) bootT += dt;
+      if (entered && bootT > 0.15) {
+        const k2 = clamp((bootT - 0.15) / 2.4, 0, 1);
         energy = 1 - Math.pow(1 - k2, 3);
         if (k2 > 0.25 && !root.classList.contains('live')) root.classList.add('live');
         if (k2 >= 1 && bootEl) { bootEl.remove(); }

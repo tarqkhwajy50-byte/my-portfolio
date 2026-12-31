@@ -79,6 +79,19 @@ export const audio = {
     for (let i = 0; i < 7; i++) { const tt = t + i * 0.045 + Math.random() * 0.02; cg.gain.setValueAtTime(0.0001, tt); cg.gain.linearRampToValueAtTime(0.22, tt + 0.004); cg.gain.exponentialRampToValueAtTime(0.0001, tt + 0.03); }
     noise(hp, t, 0.4); hp.connect(cg); cg.connect(master);
   },
+  // the breaker closing: a heavy clunk, a click, then a short buzz
+  breaker() {
+    if (!ensure() || ctx.state !== 'running') return;
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.22);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.7, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.34);
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+    const cg = ctx.createGain(); cg.gain.setValueAtTime(0.0001, t); cg.gain.exponentialRampToValueAtTime(0.35, t + 0.004); cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    noise(hp, t, 0.1); hp.connect(cg); cg.connect(master);
+    setTimeout(() => audio.zap(), 90);
+  },
   // a small contactor click
   tick() {
     if (!ensure() || ctx.state !== 'running') return;

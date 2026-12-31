@@ -248,10 +248,27 @@
     .js:not(.no-stage) body { background-image: none; background-color: #081a2b; }
 
     #boot { position: fixed; inset: 0; z-index: 60; background: #081a2b; display: grid; place-items: center; transition: opacity 1.1s ease 0.2s, visibility 0s linear 1.4s; }
+
+    /* welcome gate */
+    html:not(.js) #boot { display: none; }
+    html.gate, html.gate body { overflow: hidden; height: 100%; }
+    #boot { touch-action: none; user-select: none; -webkit-user-select: none; }
+    #boot .gate-in { width: min(86vw, 520px); text-align: center; }
+    #hello { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 6.6vw, 3.4rem); line-height: 1.12; letter-spacing: 0.01em; color: var(--ink); margin: 0 0 2.6rem; text-shadow: 0 0 24px rgba(245, 183, 0, 0.25); }
+    #hello span { display: inline-block; white-space: pre; }
+    #slide { --p: 0; position: relative; display: block; width: min(78vw, 300px); height: 54px; margin: 0 auto; border: 1px solid var(--ink-faint); border-radius: 30px; background: rgba(8, 26, 43, 0.6); overflow: hidden; cursor: grab; outline-offset: 4px; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+    #slide.drag { cursor: grabbing; }
+    #slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(245, 183, 0, 0.35), rgba(245, 183, 0, 0)); transform-origin: left; transform: scaleX(var(--p)); }
+    #slide span { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 14px 0 58px; opacity: calc(1 - var(--p) * 1.4); }
+    #slide .knob { position: absolute; left: 4px; top: 4px; width: 44px; height: 44px; border-radius: 50%; background: var(--live); box-shadow: 0 0 16px rgba(245, 183, 0, 0.6); z-index: 2; }
+    #slide .knob::after { content: "\203a"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.7rem; line-height: 1; color: #081a2b; font-family: var(--mono); padding-bottom: 3px; }
+    #slide:not(.drag) .knob { transition: transform 0.4s var(--ease); animation: knobHint 1.8s ease-in-out 2.2s infinite; }
+    #slide .chev { position: absolute; right: 16px; top: 0; bottom: 0; display: grid; place-items: center; color: var(--live); letter-spacing: 0.1em; font-size: 1.1rem; animation: chevs 1.4s ease-in-out infinite; }
+    @keyframes knobHint { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 14px 0; } }
+    @keyframes chevs { 50% { opacity: 0.25; translate: 5px 0; } }
+    .no-stage-gate #stage, .no-stage-gate #hud, .no-stage-gate #rail { display: none; }
+    @media (prefers-reduced-motion: reduce) { #slide .knob, #slide .chev { animation: none; } }
     #boot.go { opacity: 0; visibility: hidden; pointer-events: none; }
-    #boot div { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.32em; color: var(--ink-soft); text-align: center; }
-    #boot i { display: block; width: 160px; height: 2px; margin: 0.9rem auto 0; background: var(--ink-faint); position: relative; overflow: hidden; }
-    #boot i::after { content: ""; position: absolute; inset: 0; background: var(--live); transform: translateX(-100%); animation: charge 1.6s var(--ease) infinite; box-shadow: 0 0 10px var(--live); }
     @keyframes charge { to { transform: translateX(100%); } }
 
     /* readout, bottom left */
@@ -390,16 +407,16 @@
       .js .rv, .js .rv.in, .js:not(.live) .hero .rv.in { opacity: 1; transform: none; filter: none; transition: none; }
       .js .hero h1 .ch { opacity: 1; animation: none !important; }
       .js .dl { stroke-dashoffset: 0; transition: none; }
-      #hud .dot, #boot i::after { animation: none; }
+      #hud .dot { animation: none; }
     }
   </style>
 </head>
 <body>
   <canvas id="stage" aria-hidden="true"></canvas>
-  <div id="boot" aria-hidden="true"><div>ENERGIZING<i></i></div></div>
+  <div id="boot"><div class="gate-in"><p id="hello">Yo, you're in Tariq's space ⚡
+Let me show you who I am.</p><div id="slide" role="button" aria-label="Swipe right, or press Enter, to open the site"><i class="knob" aria-hidden="true"></i><span>Please swipe right</span></div></div></div>
   <div id="hud" aria-hidden="true"><span class="dot"></span><span class="zone">Generation</span><span class="sep">/</span><span class="volt">60 Hz</span><button id="snd" type="button" aria-pressed="true" aria-label="Turn sound on or off"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 5h2.5L7 2v10L3.5 9H1z" fill="currentColor"/><path d="M9.2 4.6a3.4 3.4 0 010 4.8M10.8 3a5.6 5.6 0 010 8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Sound on</span></button></div>
   <ol id="rail" aria-hidden="true"></ol>
-  <div id="banner" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="topbar-inner">
