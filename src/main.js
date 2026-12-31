@@ -207,7 +207,7 @@ function setupGate(bootEl, onEnter) {
     if (ch === '\n') { hello.appendChild(document.createElement('br')); return; }
     const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true');
     hello.appendChild(s);
-    if (ch !== ' ') {
+    if (ch !== ' ' && !reduced) {
       s.animate([
         { transform: `translate(${(Math.random() - 0.5) * 520}px, ${(Math.random() - 0.5) * 360}px) rotate(${(Math.random() - 0.5) * 140}deg) scale(${0.5 + Math.random() * 1.6})`, opacity: 0, filter: 'blur(10px)' },
         { transform: 'none', opacity: 1, filter: 'blur(0)' },
@@ -215,7 +215,7 @@ function setupGate(bootEl, onEnter) {
       i++;
     }
   });
-  slide.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 250 + i * 28 + 250, easing: 'ease-out', fill: 'backwards' });
+  if (!reduced) slide.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 250 + i * 28 + 250, easing: 'ease-out', fill: 'backwards' });
 
   let done = false;
   const enter = () => {
@@ -245,7 +245,7 @@ function setupGate(bootEl, onEnter) {
   };
   window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   window.addEventListener('keydown', (e) => { if (!done && (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === ' ')) { e.preventDefault(); enter(); } });
-  slide.addEventListener('click', () => { if (dx < 6 && !done) slide.animate([{ transform: 'none' }, { transform: 'translateX(10px)' }, { transform: 'none' }], { duration: 360 }); });
+  slide.addEventListener('click', () => { if (dx < 6 && !done && !reduced) slide.animate([{ transform: 'none' }, { transform: 'translateX(10px)' }, { transform: 'none' }], { duration: 360 }); });
   slide.tabIndex = 0;
   slide.addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
 }
@@ -272,7 +272,7 @@ function boot() {
   } catch (err) {
     console.warn('3D scene unavailable, showing the static page.', err);
     root.classList.add('no-stage');
-    if (bootEl && !reduced) {
+    if (bootEl) {
       root.classList.remove('no-stage'); root.classList.add('no-stage-gate');
       setupGate(bootEl, () => { root.classList.add('no-stage'); root.classList.remove('no-stage-gate'); root.classList.add('live'); setTimeout(() => bootEl.remove(), 1600); });
     } else { root.classList.add('live', 'ready'); if (bootEl) bootEl.remove(); }
@@ -296,8 +296,10 @@ function boot() {
 
   // the intro: the line starts dead, then is energized
   let energy = reduced ? 1 : 0, bootT = 0, entered = false;
-  if (reduced) { root.classList.add('live', 'ready'); bootEl && bootEl.remove(); }
-  else if (bootEl) setupGate(bootEl, () => { entered = true; });
+  if (reduced) {
+    if (bootEl) setupGate(bootEl, () => { root.classList.add('live'); setTimeout(() => bootEl.remove(), 1600); });
+    else root.classList.add('live', 'ready');
+  } else if (bootEl) setupGate(bootEl, () => { entered = true; });
   else { entered = true; root.classList.add('ready'); }
 
   let z = zForScroll(), last = performance.now();
